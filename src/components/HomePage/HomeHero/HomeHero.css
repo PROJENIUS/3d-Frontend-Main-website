@@ -1,6 +1,5 @@
 /* ==========================================
    HOME HERO — PROJENIUS 3D
-   Fonts: Poppins + Segoe UI
 ========================================== */
 
 .home-hero {
@@ -28,7 +27,6 @@
   font-family: "Segoe UI", Arial, sans-serif;
 }
 
-/* Keep sizing predictable inside this section */
 .home-hero,
 .home-hero *,
 .home-hero *::before,
@@ -64,10 +62,6 @@
   transform: translateY(0);
 }
 
-.home-hero__eyebrow {
-  --reveal-index: 0;
-}
-
 .home-hero__title {
   --reveal-index: 1;
 }
@@ -76,33 +70,12 @@
   --reveal-index: 2;
 }
 
-.home-hero__buttons {
-  --reveal-index: 3;
-}
-
 .home-hero__actions-label {
-  --reveal-index: 4;
+  --reveal-index: 3;
 }
 
 .home-hero__art-column {
   --reveal-index: 2;
-}
-
-.home-hero__trust-wrap {
-  --reveal-index: 6;
-}
-
-/* ==========================================
-   EYEBROW
-========================================== */
-
-.home-hero__eyebrow {
-  margin-bottom: 26px;
-  color: var(--hero-teal);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 1.7px;
-  line-height: 1.5;
 }
 
 /* ==========================================
@@ -111,9 +84,9 @@
 
 .home-hero__main {
   display: grid;
-  grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
-  align-items: start;
-  gap: clamp(32px, 5vw, 72px);
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  align-items: center;
+  gap: clamp(28px, 4vw, 56px);
 }
 
 .home-hero__content {
@@ -145,7 +118,7 @@
 
 .home-hero__title-accent {
   color: var(--hero-teal);
-  white-space: nowrap;
+  white-space: normal;
 }
 
 /* ==========================================
@@ -154,7 +127,7 @@
 
 .home-hero__description {
   max-width: 510px;
-  margin: 25px 0 25px;
+  margin: 25px 0;
   color: var(--hero-text);
   font-size: 16.5px;
   font-weight: 400;
@@ -163,82 +136,19 @@
 }
 
 /* ==========================================
-   CTA BUTTONS
-========================================== */
-
-.home-hero__buttons {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-
-.home-hero__button {
-  display: inline-flex;
-  min-height: 48px;
-  align-items: center;
-  justify-content: center;
-  gap: 13px;
-  padding: 0 23px;
-  border: 1px solid transparent;
-  border-radius: 999px;
-  font-size: 14px;
-  font-weight: 700;
-  line-height: 1.3;
-  text-align: center;
-  text-decoration: none;
-  transition:
-    transform 220ms ease,
-    background-color 220ms ease,
-    border-color 220ms ease,
-    box-shadow 220ms ease;
-}
-
-.home-hero__button:hover {
-  transform: translateY(-3px);
-}
-
-.home-hero__button--primary {
-  background: var(--hero-coral);
-  color: #08172f;
-  box-shadow: 0 5px 14px rgb(255 104 78 / 0%);
-}
-
-.home-hero__button--primary:hover {
-  background: #ff7962;
-  box-shadow: 0 8px 22px rgb(255 104 78 / 20%);
-}
-
-.home-hero__button--primary span {
-  font-size: 19px;
-  transition: transform 200ms ease;
-}
-
-.home-hero__button--primary:hover span {
-  transform: translateX(4px);
-}
-
-.home-hero__button--secondary {
-  border-color: #d1dceb;
-  background: rgb(255 255 255 / 94%);
-  color: var(--hero-navy);
-}
-
-.home-hero__button--secondary:hover {
-  border-color: var(--hero-teal);
-  background: #f4fcfd;
-}
-
-/* ==========================================
-   QUICK ACTIONS
+   QUICK ACTION LABEL
 ========================================== */
 
 .home-hero__actions-label {
-  margin: 32px 0 12px;
+  margin: 30px 0 12px;
   color: var(--hero-muted);
   font-size: 13px;
   line-height: 1.5;
 }
+
+/* ==========================================
+   QUICK ACTION GRID
+========================================== */
 
 .home-hero__quick-grid {
   display: grid;
@@ -247,7 +157,7 @@
 }
 
 .home-hero__quick-card {
-  --card-bg: #ffffff;
+  --card-bg: #fff;
   --card-accent: #087f91;
   --card-icon-bg: #e2f8fa;
 
@@ -270,10 +180,7 @@
     box-shadow 250ms ease,
     background-color 250ms ease,
     transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-  transition-delay: 0ms;
 }
-
-/* Individual colourful cards */
 
 .home-hero__quick-card--coral {
   --card-accent: #ff684e;
@@ -295,7 +202,7 @@
   --card-icon-bg: #fff3d7;
 }
 
-/* Rotating reveal and hover */
+/* Card entrance animation */
 
 .home-hero.is-visible .home-hero__quick-card {
   animation: homeHeroCardReveal 750ms both;
@@ -330,7 +237,7 @@
   transform: scale(0.98);
 }
 
-/* Icon tile */
+/* Card icon */
 
 .home-hero__quick-icon {
   display: grid;
@@ -385,6 +292,8 @@
   line-height: 1.4;
 }
 
+/* Card arrow */
+
 .home-hero__quick-arrow {
   display: grid;
   width: 18px;
@@ -403,22 +312,92 @@
 }
 
 /* ==========================================
+   CTA BUTTONS
+   Positioned AFTER the four quick cards
+========================================== */
+
+.home-hero__buttons {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+  margin-top: 22px;
+}
+
+.home-hero__button {
+  display: flex;
+  width: 100%;
+  min-width: 0;
+  min-height: 58px;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid transparent;
+  border-radius: 18px;
+  font-size: 14px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-align: center;
+  text-decoration: none;
+  transition:
+    transform 220ms ease,
+    background-color 220ms ease,
+    border-color 220ms ease,
+    box-shadow 220ms ease;
+}
+
+.home-hero__button:hover {
+  transform: translateY(-3px);
+}
+
+.home-hero__button--primary {
+  background: var(--hero-coral);
+  color: #08172f;
+}
+
+.home-hero__button--primary:hover {
+  background: #ff7962;
+  box-shadow: 0 8px 22px rgb(255 104 78 / 20%);
+}
+
+.home-hero__button--primary span {
+  font-size: 20px;
+  transition: transform 200ms ease;
+}
+
+.home-hero__button--primary:hover span {
+  transform: translateX(4px);
+}
+
+.home-hero__button--secondary {
+  border-color: #d1dceb;
+  background: rgb(255 255 255 / 94%);
+  color: var(--hero-navy);
+}
+
+.home-hero__button--secondary:hover {
+  border-color: var(--hero-teal);
+  background: #f4fcfd;
+}
+
+/* ==========================================
    RIGHT-SIDE ARTWORK
 ========================================== */
 
 .home-hero__art-column {
   min-width: 0;
+  align-self: center;
 }
 
 .home-hero__visual {
   position: relative;
   width: 100%;
-  min-height: 450px;
-  margin-top: 3px;
+  min-height: 540px;
   isolation: isolate;
 }
 
-/* Coral backdrop */
+/* Backdrop */
 
 .home-hero__art-backdrop {
   position: absolute;
@@ -452,11 +431,11 @@
   pointer-events: none;
 }
 
-/* Main vase */
+/* Main vase illustration */
 
 .home-hero__vase-wrap {
   position: absolute;
-  inset: 7% 4% 6% 12%;
+  inset: 4% 0 4% 7%;
   display: grid;
   place-items: center;
   animation: homeHeroVaseFloat 5s ease-in-out infinite;
@@ -465,9 +444,9 @@
 
 .home-hero__vase-svg {
   display: block;
-  width: min(100%, 365px);
+  width: min(100%, 440px);
   height: auto;
-  max-height: 400px;
+  max-height: 490px;
   overflow: visible;
   filter: drop-shadow(0 14px 12px rgb(12 27 59 / 6%));
 }
@@ -484,7 +463,7 @@
 }
 
 /* ==========================================
-   FLOATING PERSONALIZATION CARD
+   PERSONALIZATION FLOATING CARD
 ========================================== */
 
 .home-hero__personal-card {
@@ -492,11 +471,11 @@
   z-index: 2;
   top: 5%;
   left: 0;
-  width: 200px;
-  padding: 10px;
+  width: 220px;
+  padding: 11px;
   border: 1px solid #dfe7f3;
   border-radius: 20px;
-  background: #ffffff;
+  background: #fff;
   box-shadow: 0 18px 38px rgb(12 27 59 / 12%);
   animation: homeHeroCardFloat 5s ease-in-out infinite;
   animation-delay: 250ms;
@@ -505,7 +484,7 @@
 .home-hero__personal-art {
   position: relative;
   display: grid;
-  height: 178px;
+  height: 190px;
   place-items: center;
   overflow: hidden;
   border-radius: 13px;
@@ -542,7 +521,7 @@
   border-radius: 20px;
   background: #11b4c7;
   box-shadow: 5px 5px 0 #07899a;
-  color: #ffffff;
+  color: #fff;
   font-size: 16px;
   font-weight: 800;
   transform: rotate(-1deg);
@@ -552,7 +531,7 @@
   width: 10px;
   height: 10px;
   border-radius: 50%;
-  background: #ffffff;
+  background: #fff;
 }
 
 .home-hero__mini-shadow {
@@ -573,19 +552,8 @@
   line-height: 1.5;
 }
 
-@keyframes homeHeroCardFloat {
-  0%,
-  100% {
-    transform: translateY(0);
-  }
-
-  50% {
-    transform: translateY(-7px);
-  }
-}
-
 /* ==========================================
-   FLOATING STL CARD
+   FILE STATUS FLOATING CARD
 ========================================== */
 
 .home-hero__file-card {
@@ -594,13 +562,13 @@
   right: 0;
   bottom: 3%;
   display: flex;
-  width: min(250px, 70%);
+  width: min(280px, 72%);
   align-items: center;
   gap: 12px;
   padding: 13px;
   border: 1px solid #dfe7f3;
   border-radius: 19px;
-  background: #ffffff;
+  background: #fff;
   box-shadow: 0 15px 35px rgb(12 27 59 / 12%);
   animation: homeHeroCardFloat 5.5s ease-in-out infinite;
   animation-delay: 900ms;
@@ -641,7 +609,20 @@
   line-height: 1.5;
 }
 
-/* Decorative sparkles */
+@keyframes homeHeroCardFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+/* ==========================================
+   DECORATIVE SPARKLES
+========================================== */
 
 .home-hero__spark {
   position: absolute;
@@ -682,69 +663,16 @@
 }
 
 /* ==========================================
-   TRUST STRIP
+   CMS CUSTOM HERO IMAGE
 ========================================== */
 
-.home-hero__trust-wrap {
-  margin-top: 40px;
-}
-
-.home-hero__trust-strip {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 18px;
-  padding: 24px;
-  border: 1px solid var(--hero-border);
-  border-radius: 19px;
-  background: rgb(255 255 255 / 94%);
-}
-
-.home-hero__trust-item {
-  display: flex;
-  min-width: 0;
-  align-items: center;
-  gap: 12px;
-}
-
-.home-hero__check {
-  display: grid;
-  width: 37px;
-  height: 37px;
-  flex: 0 0 37px;
-  place-items: center;
-  border-radius: 50%;
-  background: #e1f7f9;
-  color: var(--hero-teal);
-  font-size: 18px;
-  font-weight: 700;
-  transition:
-    transform 250ms ease,
-    background-color 250ms ease;
-}
-
-.home-hero__trust-item:hover .home-hero__check {
-  transform: rotate(12deg) scale(1.08);
-  background: #cbf0f4;
-}
-
-.home-hero__trust-item > div {
-  display: flex;
-  min-width: 0;
-  flex-direction: column;
-  gap: 4px;
-}
-
-.home-hero__trust-item strong {
-  color: var(--hero-navy);
-  font-size: 13px;
-  font-weight: 750;
-  line-height: 1.4;
-}
-
-.home-hero__trust-item > div > span {
-  color: var(--hero-muted);
-  font-size: 12px;
-  line-height: 1.5;
+.home-hero__custom-artwork {
+  display: block;
+  width: 100%;
+  height: 540px;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 24px;
 }
 
 /* ==========================================
@@ -757,7 +685,7 @@
   }
 
   .home-hero__main {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 0.85fr);
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
     gap: 28px;
   }
 
@@ -771,7 +699,16 @@
   }
 
   .home-hero__visual {
-    min-height: 400px;
+    min-height: 470px;
+  }
+
+  .home-hero__vase-svg {
+    width: min(100%, 400px);
+    max-height: 440px;
+  }
+
+  .home-hero__custom-artwork {
+    height: 470px;
   }
 
   .home-hero__personal-card {
@@ -805,11 +742,6 @@
   .home-hero__quick-copy > span {
     font-size: 11.5px;
   }
-
-  .home-hero__trust-strip {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 22px;
-  }
 }
 
 /* ==========================================
@@ -821,12 +753,6 @@
     width: calc(100% - 36px);
     padding-top: 17px;
     padding-bottom: 34px;
-  }
-
-  .home-hero__eyebrow {
-    margin-bottom: 20px;
-    font-size: 10.5px;
-    letter-spacing: 1.25px;
   }
 
   .home-hero__main {
@@ -845,17 +771,6 @@
     margin-bottom: 21px;
     font-size: 15px;
     line-height: 1.75;
-  }
-
-  .home-hero__buttons {
-    align-items: stretch;
-    gap: 9px;
-  }
-
-  .home-hero__button {
-    min-height: 46px;
-    padding-inline: 17px;
-    font-size: 12.5px;
   }
 
   .home-hero__actions-label {
@@ -898,10 +813,30 @@
     flex-basis: 12px;
   }
 
+  /* CTA stays below the four cards */
+  .home-hero__buttons {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 18px;
+  }
+
+  .home-hero__button {
+    width: 100%;
+    min-height: 56px;
+    padding: 10px 8px;
+    border-radius: 15px;
+    font-size: 12px;
+  }
+
+  /* Larger mobile visual */
   .home-hero__visual {
     width: min(100%, 460px);
-    min-height: 370px;
+    min-height: 400px;
     margin: 6px auto 0;
+  }
+
+  .home-hero__custom-artwork {
+    height: 400px;
   }
 
   .home-hero__art-backdrop {
@@ -914,8 +849,8 @@
   }
 
   .home-hero__vase-svg {
-    width: min(100%, 330px);
-    max-height: 340px;
+    width: min(100%, 350px);
+    max-height: 370px;
   }
 
   .home-hero__personal-card {
@@ -969,36 +904,6 @@
   .home-hero__file-copy > span {
     font-size: 11px;
   }
-
-  .home-hero__trust-wrap {
-    margin-top: 25px;
-  }
-
-  .home-hero__trust-strip {
-    gap: 20px 12px;
-    padding: 18px 14px;
-    border-radius: 17px;
-  }
-
-  .home-hero__trust-item {
-    align-items: flex-start;
-    gap: 8px;
-  }
-
-  .home-hero__check {
-    width: 29px;
-    height: 29px;
-    flex-basis: 29px;
-    font-size: 15px;
-  }
-
-  .home-hero__trust-item strong {
-    font-size: 11.5px;
-  }
-
-  .home-hero__trust-item > div > span {
-    font-size: 10.5px;
-  }
 }
 
 /* ==========================================
@@ -1050,10 +955,6 @@
   .home-hero__quick-arrow {
     display: none;
   }
-
-  .home-hero__trust-strip {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* ==========================================
@@ -1080,4 +981,3 @@
     transform: none;
   }
 }
-.home-hero__custom-artwork { display: block; width: 100%; height: 100%; max-height: 32rem; object-fit: contain; border-radius: inherit; }

@@ -582,3 +582,230 @@
     transform: none;
   }
 }
+
+/* ==========================================
+   BULK ORDERS — INCREASED SECTION SIZE
+========================================== */
+
+.home-bulk-orders {
+  min-height: clamp(680px, 85vh, 900px);
+  padding: clamp(85px, 9vh, 125px) 0;
+}
+
+.hbo-container {
+  width: min(100% - 72px, 1280px);
+}
+
+.hbo-layout {
+  grid-template-columns: minmax(300px, 0.8fr) minmax(0, 1.55fr);
+  gap: clamp(40px, 5vw, 76px);
+}
+
+/* ==========================================
+   INTRO CONTENT
+========================================== */
+
+.hbo-eyebrow {
+  margin-bottom: 25px;
+  font-size: 13px;
+}
+
+.hbo-intro h2 {
+  font-size: clamp(38px, 3.7vw, 50px);
+  line-height: 1.13;
+}
+
+.hbo-intro__description {
+  max-width: 410px;
+  margin: 25px 0;
+  font-size: 17px;
+  line-height: 1.9;
+}
+
+.hbo-cta {
+  min-height: 54px;
+  padding-inline: 27px;
+  font-size: 15px;
+}
+
+/* ==========================================
+   FOUR SERVICE CARDS
+========================================== */
+
+.hbo-grid {
+  gap: 19px;
+}
+
+.hbo-card {
+  min-height: 175px;
+  gap: 19px;
+  padding: 21px;
+  border-radius: 22px;
+}
+
+.hbo-card__art {
+  width: 112px;
+  height: 112px;
+  flex-basis: 112px;
+  border-radius: 18px;
+}
+
+.hbo-card__content h3 {
+  margin-bottom: 9px;
+  font-size: 18px;
+}
+
+.hbo-card__content p {
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Larger artwork */
+
+.hbo-keychain {
+  transform: scale(1.12);
+}
+
+.hbo-nameplate {
+  transform: perspective(100px) rotateY(-7deg) scale(1.12);
+}
+
+.hbo-organizer {
+  transform: scale(1.12);
+}
+
+.hbo-gift {
+  transform: scale(1.12);
+}
+
+/* ==========================================
+   TABLET
+========================================== */
+
+@media (max-width: 1000px) {
+  .home-bulk-orders {
+    min-height: auto;
+    padding: 75px 0;
+  }
+
+  .hbo-container {
+    width: calc(100% - 48px);
+  }
+
+  .hbo-layout {
+    grid-template-columns: 1fr;
+    gap: 35px;
+  }
+
+  .hbo-grid {
+    gap: 16px;
+  }
+
+  .hbo-card {
+    min-height: 165px;
+  }
+}
+
+/* ==========================================
+   MOBILE
+========================================== */
+
+@media (max-width: 600px) {
+  .home-bulk-orders {
+    min-height: auto;
+    padding: 65px 0;
+  }
+
+  .hbo-container {
+    width: calc(100% - 36px);
+  }
+
+  .hbo-layout {
+    gap: 27px;
+  }
+
+  .hbo-eyebrow {
+    margin-bottom: 16px;
+    font-size: 11px;
+  }
+
+  .hbo-intro h2 {
+    font-size: clamp(32px, 8vw, 40px);
+  }
+
+  .hbo-intro__description {
+    margin: 17px 0 22px;
+    font-size: 15px;
+    line-height: 1.7;
+  }
+
+  .hbo-cta {
+    min-height: 48px;
+    padding-inline: 20px;
+    font-size: 13px;
+  }
+
+  .hbo-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+
+  .hbo-card {
+    min-height: 135px;
+    gap: 15px;
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .hbo-card__art {
+    width: 88px;
+    height: 88px;
+    flex-basis: 88px;
+  }
+
+  .hbo-card__content h3 {
+    font-size: 15px;
+  }
+
+  .hbo-card__content p {
+    font-size: 13px;
+  }
+
+  .hbo-card__arrow {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .home-bulk-orders {
+    padding: 52px 0;
+  }
+
+  .hbo-container {
+    width: calc(100% - 28px);
+  }
+
+  .hbo-card {
+    min-height: 125px;
+    padding: 13px;
+  }
+
+  .hbo-card__art {
+    width: 76px;
+    height: 76px;
+    flex-basis: 76px;
+  }
+
+  .hbo-card__content h3 {
+    font-size: 14px;
+  }
+
+  .hbo-card__content p {
+    font-size: 12px;
+  }
+}

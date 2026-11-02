@@ -384,7 +384,7 @@ export default function BulkOrderForm({ onSubmit }) {
                     Quantity
                   </span>
 
-                  <span className="bo-field-hint">Minimum 10</span>
+                  {/* <span className="bo-field-hint">Minimum 10</span> */}
 
                   <input
                     type="number"
@@ -434,9 +434,9 @@ export default function BulkOrderForm({ onSubmit }) {
               </label>
 
               <div className="bo-field bo-upload-field">
-                <span className="bo-field-label">
-                  Reference files (logo, artwork, names list){" "}
-                  <span className="bo-optional">Optional</span>
+                <span className="bo-field-label bo-field-label--inline">
+                  <span>Reference files (logo, artwork, names list)</span>
+                  <span className="bo-optional">(Optional)</span>
                 </span>
 
                 <button
@@ -518,8 +518,10 @@ export default function BulkOrderForm({ onSubmit }) {
               </div>
 
               <label className="bo-field bo-budget-field">
-                <span className="bo-field-label">Budget</span>
-                <span className="bo-field-hint">Optional</span>
+                <span className="bo-field-label bo-field-label--inline">
+                  <span>Budget</span>
+                  <span className="bo-optional">(Optional)</span>
+                </span>
 
                 <select
                   name="budget"
@@ -543,8 +545,10 @@ export default function BulkOrderForm({ onSubmit }) {
               </SectionTitle>
 
               <label className="bo-field bo-organisation-field">
-                <span className="bo-field-label">Organisation</span>
-                <span className="bo-field-hint">Optional</span>
+                <span className="bo-field-label bo-field-label--inline">
+                  <span>Organisation</span>
+                  <span className="bo-optional">(Optional)</span>
+                </span>
 
                 <input
                   type="text"

@@ -1,13 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import {
-  ArrowRight,
-  Gift,
-  UserRound,
-  Boxes,
-  PencilRuler,
-} from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import "./HomeServices.css";
+
+/* ==========================================
+   HOME SERVICES DATA
+   Four regular services + one featured service
+========================================== */
 
 const services = [
   {
@@ -16,7 +15,6 @@ const services = [
     description: "Names, dates and messages on keychains, lamps and décor.",
     linkText: "Personalize",
     href: "/personalized-gifts",
-    icon: Gift,
     theme: "gift",
   },
   {
@@ -25,7 +23,6 @@ const services = [
     description: "Send photos; approve a preview before we print.",
     linkText: "Send photos",
     href: "/photo-to-3d",
-    icon: UserRound,
     theme: "figurine",
   },
   {
@@ -34,7 +31,6 @@ const services = [
     description: "Corporate gifts, fest merchandise and return gifts.",
     linkText: "Get a bulk quote",
     href: "/bulk-orders",
-    icon: Boxes,
     theme: "bulk",
   },
   {
@@ -43,10 +39,13 @@ const services = [
     description: "From a sketch or idea to a print-ready model.",
     linkText: "Share your idea",
     href: "/design-services",
-    icon: PencilRuler,
     theme: "design",
   },
 ];
+
+/* ==========================================
+   SERVICE CARD ILLUSTRATIONS
+========================================== */
 
 function ServiceIllustration({ theme }) {
   return (
@@ -90,9 +89,16 @@ function ServiceIllustration({ theme }) {
   );
 }
 
+/* ==========================================
+   FEATURED CUSTOM PRINTING ILLUSTRATION
+========================================== */
+
 function FeaturedIllustration() {
   return (
-    <div className="home-services__featured-art" aria-hidden="true">
+    <div
+      className="home-services__featured-art"
+      aria-hidden="true"
+    >
       <span className="hs-cube">
         <span className="hs-cube__top" />
         <span className="hs-cube__left" />
@@ -101,18 +107,20 @@ function FeaturedIllustration() {
         <span className="hs-cube__edge hs-cube__edge--two" />
         <span className="hs-cube__edge hs-cube__edge--three" />
       </span>
+
       <span className="hs-cube-shadow" />
     </div>
   );
 }
 
-function ServiceCard({ service, index }) {
-  const Icon = service.icon;
+/* ==========================================
+   INDIVIDUAL SERVICE CARD
+========================================== */
 
+function ServiceCard({ service }) {
   return (
     <article
       className={`home-services__card home-services__card--${service.theme}`}
-      style={{ "--card-index": index }}
     >
       <ServiceIllustration theme={service.theme} />
 
@@ -120,13 +128,21 @@ function ServiceCard({ service, index }) {
 
       <p>{service.description}</p>
 
-      <Link className="home-services__card-link" to={service.href}>
+      <Link
+        className="home-services__card-link"
+        to={service.href}
+        aria-label={`${service.linkText}: ${service.title}`}
+      >
         {service.linkText}
         <ArrowRight size={14} aria-hidden="true" />
       </Link>
     </article>
   );
 }
+
+/* ==========================================
+   HOME SERVICES SECTION
+========================================== */
 
 export default function HomeServices() {
   const sectionRef = useRef(null);
@@ -137,11 +153,14 @@ export default function HomeServices() {
 
     if (!section) return undefined;
 
-    const reducedMotion = window.matchMedia(
+    const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (reducedMotion || !("IntersectionObserver" in window)) {
+    if (
+      prefersReducedMotion ||
+      !("IntersectionObserver" in window)
+    ) {
       setIsVisible(true);
       return undefined;
     }
@@ -150,13 +169,12 @@ export default function HomeServices() {
       ([entry]) => {
         if (entry.isIntersecting) {
           setIsVisible(true);
-        } else {
-          setIsVisible(false);
+          observer.unobserve(entry.target);
         }
       },
       {
-        threshold: 0.12,
-        rootMargin: "0px 0px -35px 0px",
+        threshold: 0.08,
+        rootMargin: "0px 0px -20px 0px",
       }
     );
 
@@ -172,6 +190,8 @@ export default function HomeServices() {
       aria-labelledby="home-services-title"
     >
       <div className="home-services__container">
+
+        {/* SECTION HEADER */}
         <header className="home-services__header">
           <div className="home-services__heading-group hs-reveal hs-reveal--heading">
             <span className="home-services__eyebrow">
@@ -180,49 +200,56 @@ export default function HomeServices() {
 
             <h2 id="home-services-title">
               Five ways to get
-              <br className="home-services__desktop-break" /> something printed
+              <br className="home-services__desktop-break" />
+              {" "}something printed
             </h2>
           </div>
 
           <p className="home-services__intro hs-reveal hs-reveal--intro">
-            Pick a ready product, add your names, or send us a file, a photo
-            or just an idea.
+            Pick a ready product, add your names, or send us a file,
+            a photo or just an idea.
           </p>
         </header>
 
+        {/* MAIN SERVICES LAYOUT */}
         <div className="home-services__layout">
+
+          {/* FEATURED SERVICE */}
           <article className="home-services__featured hs-reveal hs-reveal--featured">
             <div className="home-services__featured-copy">
-              <span className="home-services__badge">MOST REQUESTED</span>
+              <span className="home-services__badge">
+                MOST REQUESTED
+              </span>
 
               <h3>Custom 3D Printing</h3>
 
               <p>
-                Upload STL, 3MF or OBJ files. We check printability, suggest a
-                material and send you a quote.
+                Upload STL, 3MF or OBJ files. We check printability,
+                suggest a material and send you a quote.
               </p>
+
+              <Link
+                to="/custom-printing"
+                className="home-services__featured-link"
+              >
+                Upload a file
+                <ArrowRight size={15} aria-hidden="true" />
+              </Link>
             </div>
 
             <FeaturedIllustration />
-
-            <Link
-              to="/custom-printing"
-              className="home-services__featured-link"
-            >
-              Upload a file
-              <ArrowRight size={15} aria-hidden="true" />
-            </Link>
           </article>
 
+          {/* FOUR SERVICE CARDS */}
           <div className="home-services__grid">
-            {services.map((service, index) => (
+            {services.map((service) => (
               <ServiceCard
                 key={service.id}
                 service={service}
-                index={index}
               />
             ))}
           </div>
+
         </div>
       </div>
     </section>

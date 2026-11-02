@@ -3,40 +3,63 @@ import { Link } from "react-router-dom";
 import { ArrowRight, Info } from "lucide-react";
 import "./HomePhotoTo3D.css";
 
+/* ==========================================
+   PHOTO-TO-3D PROCESS — 8 STEPS
+========================================== */
+
 const steps = [
   {
     number: "Step 1",
     title: "Request",
-    description: "Photos & style",
+    description: "Share your photos and preferred style.",
   },
   {
     number: "Step 2",
     title: "Review",
-    description: "Team checks photos",
+    description: "Our team checks your photos.",
   },
   {
     number: "Step 3",
     title: "Preview",
-    description: "Revisions if needed",
+    description: "We prepare your figurine preview.",
   },
   {
     number: "Step 4",
-    title: "Approve",
-    description: "You say go",
+    title: "Revisions",
+    description: "Request changes if needed.",
   },
   {
     number: "Step 5",
     title: "Quote",
-    description: "Final price",
+    description: "Receive your final price.",
+  },
+  {
+    number: "Step 6",
+    title: "Approve",
+    description: "Confirm the preview and quote.",
+  },
+  {
+    number: "Step 7",
+    title: "Printing",
+    description: "We create your 3D figurine.",
+  },
+  {
+    number: "Step 8",
+    title: "Delivery",
+    description: "Your finished figurine is packed and shipped.",
   },
 ];
+
+/* ==========================================
+   PHOTO ILLUSTRATION
+========================================== */
 
 function PhotoIllustration() {
   return (
     <div
       className="home-photo-3d__art home-photo-3d__art--photo"
-      aria-label="Illustration of a photograph"
       role="img"
+      aria-label="Illustration of a photograph"
     >
       <div className="hp3d-photo">
         <span className="hp3d-photo__sun" />
@@ -55,12 +78,16 @@ function PhotoIllustration() {
   );
 }
 
+/* ==========================================
+   FIGURINE ILLUSTRATION
+========================================== */
+
 function FigurineIllustration() {
   return (
     <div
       className="home-photo-3d__art home-photo-3d__art--figurine"
-      aria-label="Illustration of a finished 3D figurine"
       role="img"
+      aria-label="Illustration of a finished 3D figurine"
     >
       <div className="hp3d-figurine">
         <span className="hp3d-figurine__head" />
@@ -72,6 +99,10 @@ function FigurineIllustration() {
     </div>
   );
 }
+
+/* ==========================================
+   PROCESS CARD
+========================================== */
 
 function ProcessCard({ step, index }) {
   return (
@@ -90,6 +121,10 @@ function ProcessCard({ step, index }) {
   );
 }
 
+/* ==========================================
+   HOME PHOTO TO 3D
+========================================== */
+
 export default function HomePhotoTo3D() {
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
@@ -99,12 +134,12 @@ export default function HomePhotoTo3D() {
 
     if (!section) return undefined;
 
-    const reducedMotion = window.matchMedia(
+    const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    );
+    ).matches;
 
     if (
-      reducedMotion.matches ||
+      prefersReducedMotion ||
       !("IntersectionObserver" in window)
     ) {
       setIsVisible(true);
@@ -113,10 +148,13 @@ export default function HomePhotoTo3D() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
       },
       {
-        threshold: 0.15,
+        threshold: 0.08,
         rootMargin: "0px 0px -25px 0px",
       }
     );
@@ -135,8 +173,10 @@ export default function HomePhotoTo3D() {
       aria-labelledby="home-photo-3d-title"
     >
       <div className="home-photo-3d__container">
+
         {/* LEFT CONTENT */}
         <div className="home-photo-3d__content">
+
           <span className="home-photo-3d__eyebrow hp3d-reveal hp3d-reveal--1">
             PHOTO-TO-3D FIGURINES
           </span>
@@ -156,6 +196,7 @@ export default function HomePhotoTo3D() {
             before we quote and print.
           </p>
 
+          {/* INFORMATION NOTICE */}
           <div className="home-photo-3d__notice hp3d-reveal hp3d-reveal--4">
             <Info
               size={19}
@@ -170,6 +211,7 @@ export default function HomePhotoTo3D() {
             </p>
           </div>
 
+          {/* CTA */}
           <div className="home-photo-3d__actions hp3d-reveal hp3d-reveal--5">
             <Link
               to="/photo-to-3d"
@@ -183,7 +225,10 @@ export default function HomePhotoTo3D() {
 
         {/* RIGHT VISUALS */}
         <div className="home-photo-3d__visuals">
+
+          {/* PHOTO TO FIGURINE COMPARISON */}
           <div className="home-photo-3d__comparison">
+
             <div className="home-photo-3d__visual-item hp3d-reveal hp3d-reveal--2">
               <PhotoIllustration />
             </div>
@@ -198,8 +243,10 @@ export default function HomePhotoTo3D() {
             <div className="home-photo-3d__visual-item hp3d-reveal hp3d-reveal--4">
               <FigurineIllustration />
             </div>
+
           </div>
 
+          {/* EIGHT PROCESS CARDS */}
           <div className="home-photo-3d__steps">
             {steps.map((step, index) => (
               <ProcessCard
@@ -209,6 +256,7 @@ export default function HomePhotoTo3D() {
               />
             ))}
           </div>
+
         </div>
       </div>
     </section>

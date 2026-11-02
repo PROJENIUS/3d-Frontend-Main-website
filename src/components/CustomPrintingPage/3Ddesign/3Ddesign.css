@@ -106,10 +106,32 @@
   line-height: 1.45;
 }
 
+/* Optional text sits inline beside its question label. */
+.design-form__field > .design-form__label {
+  display: flex;
+  width: 100%;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 7px;
+  row-gap: 2px;
+}
+
+.design-form__label-text {
+  min-width: 0;
+  flex: 0 1 auto;
+}
+
 .design-form__optional {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
   color: var(--design-muted);
   font-size: 12px;
   font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .design-form input:not([type="checkbox"]):not([type="radio"]),

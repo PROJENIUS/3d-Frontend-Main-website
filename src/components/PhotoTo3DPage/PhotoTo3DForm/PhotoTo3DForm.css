@@ -91,11 +91,16 @@
 }
 
 .p3d-optional {
-  display: block;
-  margin-top: 5px;
+  display: inline-flex;
+  align-items: baseline;
+  margin: 0 0 0 6px;
+  padding: 0;
   color: #7b8eaa;
   font-size: 12px;
   font-weight: 400;
+  line-height: inherit;
+  white-space: nowrap;
+  vertical-align: baseline;
 }
 
 .p3d-field input,

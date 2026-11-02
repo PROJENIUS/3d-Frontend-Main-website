@@ -34,25 +34,6 @@ const quickActions = [
   },
 ];
 
-const trustPoints = [
-  {
-    title: "Checked by a person",
-    description: "Before every custom print",
-  },
-  {
-    title: "Quote before printing",
-    description: "No surprises on price",
-  },
-  {
-    title: "Made to your spec",
-    description: "Size, colour, material",
-  },
-  {
-    title: "One or one thousand",
-    description: "Gifts to event runs",
-  },
-];
-
 function QuickActionIcon({ type }) {
   if (type === "vase") {
     return (
@@ -100,7 +81,7 @@ function QuickActionIcon({ type }) {
         <path
           d="M32 30v25M22 13l20 11M22 25v16"
           fill="none"
-          stroke="#ffffff"
+          stroke="#fff"
           strokeWidth="1.5"
           opacity=".5"
         />
@@ -114,12 +95,8 @@ function QuickActionIcon({ type }) {
       <path d="M24 48h16l-3-8H27z" fill="#a86b14" />
       <path d="M28 39h8v10h-8z" fill="#d9931a" />
       <circle cx="32" cy="17" r="8" fill="#ffbb43" />
-      <path
-        d="M30 26h4l5 13H25z"
-        fill="#ffbd45"
-      />
-      <path d="M32 27v20" stroke="#d18b16" strokeWidth="2" />
-      <path d="M22 48h20" stroke="#d18b16" strokeWidth="2" />
+      <path d="M30 26h4l5 13H25z" fill="#ffbd45" />
+      <path d="M32 27v20M22 48h20" stroke="#d18b16" strokeWidth="2" />
     </svg>
   );
 }
@@ -138,7 +115,14 @@ function VaseIllustration() {
           <stop offset="65%" stopColor="#ff684d" />
           <stop offset="100%" stopColor="#e64e34" />
         </linearGradient>
-        <linearGradient id="heroVaseHighlight" x1="0" y1="0" x2="1" y2="0">
+
+        <linearGradient
+          id="heroVaseHighlight"
+          x1="0"
+          y1="0"
+          x2="1"
+          y2="0"
+        >
           <stop offset="0%" stopColor="#ffb1a0" />
           <stop offset="100%" stopColor="#ff8c77" />
         </linearGradient>
@@ -154,21 +138,13 @@ function VaseIllustration() {
       />
 
       <path
-        d="M112 35
-           C110 78 78 130 69 184
-           C54 267 94 331 163 340
-           C237 350 284 290 281 216
-           C279 157 242 98 237 35Z"
+        d="M112 35 C110 78 78 130 69 184 C54 267 94 331 163 340 C237 350 284 290 281 216 C279 157 242 98 237 35Z"
         fill="#df4d34"
         transform="translate(7 4)"
       />
 
       <path
-        d="M112 35
-           C110 78 78 130 69 184
-           C54 267 94 331 163 340
-           C237 350 284 290 281 216
-           C279 157 242 98 237 35Z"
+        d="M112 35 C110 78 78 130 69 184 C54 267 94 331 163 340 C237 350 284 290 281 216 C279 157 242 98 237 35Z"
         fill="url(#heroVaseBody)"
       />
 
@@ -203,10 +179,12 @@ function PersonalizationCard() {
     <div className="home-hero__personal-card">
       <div className="home-hero__personal-art">
         <div className="home-hero__mini-search" />
+
         <div className="home-hero__name-tag">
           <span className="home-hero__name-dot" />
           YOUR NAME
         </div>
+
         <div className="home-hero__mini-shadow" />
       </div>
 
@@ -229,14 +207,28 @@ function FileStatusCard() {
 }
 
 function HeroArtwork({ imageUrl }) {
-  const safeImageUrl = /^https:\/\//i.test(String(imageUrl || "").trim()) ? String(imageUrl).trim() : "";
+  const normalizedImageUrl = String(imageUrl || "").trim();
+
+  const safeImageUrl = /^https?:\/\//i.test(normalizedImageUrl)
+    ? normalizedImageUrl
+    : "";
+
   if (safeImageUrl) {
-    return <div className="home-hero__visual" aria-label="3D printing preview"><img className="home-hero__custom-artwork" src={safeImageUrl} alt="ProJenius 3D printing product preview" loading="lazy" /></div>;
+    return (
+      <div className="home-hero__visual" aria-label="3D printing preview">
+        <img
+          className="home-hero__custom-artwork"
+          src={safeImageUrl}
+          alt="ProJenius 3D printing product preview"
+          loading="eager"
+        />
+      </div>
+    );
   }
+
   return (
     <div className="home-hero__visual" aria-label="3D printing preview">
       <div className="home-hero__art-backdrop" />
-
       <div className="home-hero__art-glow" />
 
       <div className="home-hero__vase-wrap">
@@ -252,38 +244,32 @@ function HeroArtwork({ imageUrl }) {
   );
 }
 
-function TrustStrip() {
-  return (
-    <div className="home-hero__trust-strip">
-      {trustPoints.map((point, index) => (
-        <div className="home-hero__trust-item" key={point.title}>
-          <span className="home-hero__check" aria-hidden="true">
-            ✓
-          </span>
-
-          <div>
-            <strong>{point.title}</strong>
-            <span>{point.description}</span>
-          </div>
-        </div>
-      ))}
-    </div>
-  );
-}
-
 export default function HomeHero() {
   const sectionRef = useRef(null);
+
   const [isVisible, setIsVisible] = useState(false);
   const [content, setContent] = useState(null);
 
+  // Fetch published homepage hero content from the CMS.
   useEffect(() => {
     let cancelled = false;
+
     apiRequest("/homepage/public")
-      .then((result) => { if (!cancelled) setContent(result.data || null); })
-      .catch(() => { /* Keep the existing authored hero copy when no published CMS record exists. */ });
-    return () => { cancelled = true; };
+      .then((result) => {
+        if (!cancelled) {
+          setContent(result?.data || null);
+        }
+      })
+      .catch(() => {
+        // Keep the default hero content if CMS content is unavailable.
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
+  // Trigger the entrance animation when the hero enters the viewport.
   useEffect(() => {
     const section = sectionRef.current;
 
@@ -312,10 +298,26 @@ export default function HomeHero() {
     return () => observer.disconnect();
   }, []);
 
-  const titleLines = String(content?.heroTitle || "Imagine it.\nWe'll print it.").split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  const heroPrimaryLabel = String(content?.primaryButtonLabel || "Shop products").trim();
-  const configuredPrimaryUrl = String(content?.primaryButtonUrl || "/shop").trim();
-  const heroPrimaryUrl = configuredPrimaryUrl.startsWith("/") && !configuredPrimaryUrl.startsWith("//") ? configuredPrimaryUrl : "/shop";
+  const titleLines = String(
+    content?.heroTitle || "Imagine it.\nWe'll print it."
+  )
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter(Boolean);
+
+  const heroPrimaryLabel = String(
+    content?.primaryButtonLabel || "Shop products"
+  ).trim();
+
+  const configuredPrimaryUrl = String(
+    content?.primaryButtonUrl || "/shop"
+  ).trim();
+
+  const heroPrimaryUrl =
+    configuredPrimaryUrl.startsWith("/") &&
+    !configuredPrimaryUrl.startsWith("//")
+      ? configuredPrimaryUrl
+      : "/shop";
 
   return (
     <section
@@ -324,44 +326,34 @@ export default function HomeHero() {
       aria-labelledby="home-hero-title"
     >
       <div className="home-hero__container">
-        {/* <div className="home-hero__eyebrow home-hero__reveal">
-          3D PRINTING &amp; PERSONALISATION STUDIO
-        </div> */}
-
         <div className="home-hero__main">
+          {/* LEFT CONTENT */}
           <div className="home-hero__content">
             <h1
               className="home-hero__title home-hero__reveal"
               id="home-hero-title"
             >
               <span>{titleLines[0] || "Imagine it."}</span>
-              {titleLines.length > 1 && <span className="home-hero__title-accent">{titleLines.slice(1).join(" ")}</span>}
+
+              {titleLines.length > 1 && (
+                <span className="home-hero__title-accent">
+                  {titleLines.slice(1).join(" ")}
+                </span>
+              )}
             </h1>
 
             <p className="home-hero__description home-hero__reveal">
-              {String(content?.heroSubtitle || "Ready-made 3D prints, gifts with your names on them, and custom printing from your own files — made layer by layer and checked by a person before it ships.")}
+              {String(
+                content?.heroSubtitle ||
+                  "Ready-made 3D prints, gifts with your names on them, and custom printing from your own files — made layer by layer and checked by a person before it ships."
+              )}
             </p>
-
-            <div className="home-hero__buttons home-hero__reveal">
-              <Link
-                to={heroPrimaryUrl}
-                className="home-hero__button home-hero__button--primary"
-              >
-                {heroPrimaryLabel} <span aria-hidden="true">→</span>
-              </Link>
-
-              <Link
-                to="/custom-printing"
-                className="home-hero__button home-hero__button--secondary"
-              >
-                Start a custom request
-              </Link>
-            </div>
 
             <div className="home-hero__actions-label home-hero__reveal">
               What would you like to do today?
             </div>
 
+            {/* QUICK ACTION CARDS */}
             <div className="home-hero__quick-grid">
               {quickActions.map((action, index) => (
                 <Link
@@ -385,15 +377,33 @@ export default function HomeHero() {
                 </Link>
               ))}
             </div>
+
+            {/* CTA BUTTONS — AFTER THE FOUR CARDS */}
+            <div
+              className="home-hero__buttons home-hero__reveal"
+              style={{ "--reveal-index": 5 }}
+            >
+              <Link
+                to={heroPrimaryUrl}
+                className="home-hero__button home-hero__button--primary"
+              >
+                {heroPrimaryLabel}
+                <span aria-hidden="true">→</span>
+              </Link>
+
+              <Link
+                to="/custom-printing"
+                className="home-hero__button home-hero__button--secondary"
+              >
+                Start a custom request
+              </Link>
+            </div>
           </div>
 
+          {/* RIGHT-SIDE IMAGE / ILLUSTRATION */}
           <div className="home-hero__art-column home-hero__reveal">
             <HeroArtwork imageUrl={content?.heroImage} />
           </div>
-        </div>
-
-        <div className="home-hero__trust-wrap home-hero__reveal">
-          <TrustStrip />
         </div>
       </div>
     </section>

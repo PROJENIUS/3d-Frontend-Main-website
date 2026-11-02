@@ -197,6 +197,19 @@
   line-height: 1.4;
 }
 
+/* Keep question text and its optional marker on one aligned label row. */
+.bo-field-label--inline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  column-gap: 7px;
+  row-gap: 2px;
+}
+
+.bo-field-label--inline > span:first-child {
+  min-width: 0;
+}
+
 .bo-field-hint {
   margin-top: -3px;
   color: var(--bo-muted);
@@ -205,9 +218,16 @@
 }
 
 .bo-optional {
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: baseline;
+  margin: 0;
+  padding: 0;
   color: var(--bo-muted);
   font-size: 12px;
   font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
 }
 
 .bo-form-section input,

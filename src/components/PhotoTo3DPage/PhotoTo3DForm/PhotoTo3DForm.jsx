@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+
 import {
   ArrowUpFromLine,
   Image as ImageIcon,
@@ -7,35 +8,53 @@ import {
   UserRound,
   Sparkles,
 } from "lucide-react";
+
 import { apiUrl as buildApiUrl } from "../../../utils/api.js";
+
 import "./PhotoTo3DForm.css";
 
 const MAX_PHOTOS = 4;
+
 const MAX_FILE_SIZE = 15 * 1024 * 1024;
 
 const FIGURINE_STYLES = [
   {
     id: "realistic",
+
     name: "Realistic",
+
     description: "Closest to photo",
+
     className: "realistic",
   },
+
   {
     id: "stylised",
+
     name: "Stylised",
+
     description: "Soft, rounded",
+
     className: "stylised",
   },
+
   {
     id: "chibi",
+
     name: "Chibi",
+
     description: "Big head, playful",
+
     className: "chibi",
   },
+
   {
     id: "bust",
+
     name: "Bust",
+
     description: "Head & shoulders",
+
     className: "bust",
   },
 ];
@@ -44,14 +63,23 @@ const HEIGHTS = ["8 cm", "12 cm", "18 cm", "Custom"];
 
 const INITIAL_FORM = {
   height: "12 cm",
+
   customHeight: "",
+
   quantity: "1",
+
   people: "1 person",
+
   neededBy: "",
+
   notes: "",
+
   name: "",
+
   email: "",
+
   phone: "",
+
   permission: false,
 };
 
@@ -78,32 +106,39 @@ function FigurineIllustration({ variant = "stylised" }) {
 
 function PhotoUpload({ photos, onChange, error }) {
   const inputRef = useRef(null);
+
   const [dragging, setDragging] = useState(false);
+
   const [fileError, setFileError] = useState("");
 
   const processFiles = useCallback(
     (fileList) => {
       const selectedFiles = Array.from(fileList || []);
+
       if (!selectedFiles.length) return;
 
       const availableSlots = MAX_PHOTOS - photos.length;
 
       if (availableSlots <= 0) {
         setFileError(`You can upload a maximum of ${MAX_PHOTOS} photos.`);
+
         return;
       }
 
       const validFiles = [];
+
       let message = "";
 
       selectedFiles.slice(0, availableSlots).forEach((file) => {
         if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
           message = "Only JPG, PNG, and WEBP images are supported.";
+
           return;
         }
 
         if (file.size > MAX_FILE_SIZE) {
           message = `${file.name} exceeds the 15 MB limit.`;
+
           return;
         }
 
@@ -116,13 +151,17 @@ function PhotoUpload({ photos, onChange, error }) {
 
       const newPhotos = validFiles.map((file) => ({
         id: `${file.name}-${file.lastModified}-${Math.random()}`,
+
         file,
+
         preview: URL.createObjectURL(file),
       }));
 
       onChange((current) => [...current, ...newPhotos].slice(0, MAX_PHOTOS));
+
       setFileError(message);
     },
+
     [onChange, photos.length],
   );
 
@@ -150,12 +189,15 @@ function PhotoUpload({ photos, onChange, error }) {
         } ${error ? "has-error" : ""}`}
         onDragOver={(event) => {
           event.preventDefault();
+
           setDragging(true);
         }}
         onDragLeave={() => setDragging(false)}
         onDrop={(event) => {
           event.preventDefault();
+
           setDragging(false);
+
           processFiles(event.dataTransfer.files);
         }}
       >
@@ -167,6 +209,7 @@ function PhotoUpload({ photos, onChange, error }) {
           multiple
           onChange={(event) => {
             processFiles(event.target.files);
+
             event.target.value = "";
           }}
           aria-label="Upload reference photos"
@@ -197,6 +240,7 @@ function PhotoUpload({ photos, onChange, error }) {
                 onClick={() => inputRef.current?.click()}
               >
                 <ArrowUpFromLine size={20} />
+
                 <span>Add photos</span>
               </button>
             )}
@@ -235,6 +279,7 @@ function FormSectionHeading({ number, children }) {
   return (
     <h3 className="p3d-form__section-heading">
       <span>{number}</span>
+
       {children}
     </h3>
   );
@@ -242,19 +287,28 @@ function FormSectionHeading({ number, children }) {
 
 export default function PhotoTo3DForm() {
   const sectionRef = useRef(null);
+
   const [photos, setPhotos] = useState([]);
+
   const [selectedStyle, setSelectedStyle] = useState("realistic");
+
   const [form, setForm] = useState(INITIAL_FORM);
+
   const [errors, setErrors] = useState({});
+
   const [status, setStatus] = useState({
     type: "",
+
     message: "",
   });
+
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   // Reveal sections whenever the user scrolls back into view.
+
   useEffect(() => {
     const root = sectionRef.current;
+
     if (!root) return undefined;
 
     const elements = root.querySelectorAll("[data-p3d-reveal]");
@@ -274,6 +328,7 @@ export default function PhotoTo3DForm() {
             entry.target.classList.remove("p3d-is-visible");
 
             // Restart the reveal animation when the section re-enters view.
+
             requestAnimationFrame(() => {
               entry.target.classList.add("p3d-is-visible");
             });
@@ -282,8 +337,10 @@ export default function PhotoTo3DForm() {
           }
         });
       },
+
       {
         threshold: 0.12,
+
         rootMargin: "0px 0px -35px 0px",
       },
     );
@@ -298,11 +355,13 @@ export default function PhotoTo3DForm() {
 
     setForm((current) => ({
       ...current,
+
       [name]: type === "checkbox" ? checked : value,
     }));
 
     setErrors((current) => ({
       ...current,
+
       [name]: "",
     }));
 
@@ -348,6 +407,7 @@ export default function PhotoTo3DForm() {
 
     if (form.neededBy) {
       const today = new Date();
+
       today.setHours(0, 0, 0, 0);
 
       const requestedDate = new Date(`${form.neededBy}T00:00:00`);
@@ -358,11 +418,13 @@ export default function PhotoTo3DForm() {
     }
 
     setErrors(nextErrors);
+
     return Object.keys(nextErrors).length === 0;
   };
 
   const handleSubmit = async (event) => {
     event.preventDefault();
+
     setStatus({ type: "", message: "" });
 
     if (!validateForm()) return;
@@ -374,28 +436,42 @@ export default function PhotoTo3DForm() {
 
       payload.append(
         "name",
+
         form.name.trim(),
       );
+
       payload.append(
         "email",
+
         form.email.trim(),
       );
+
       payload.append(
         "phone",
+
         form.phone.trim(),
       );
+
       payload.append("style", selectedStyle);
+
       payload.append(
         "height",
+
         form.height === "Custom"
           ? `${form.customHeight.trim()} cm`
           : form.height,
       );
+
       payload.append("quantity", form.quantity);
+
       payload.append("people", form.people);
+
       payload.append("neededBy", form.neededBy);
+
       payload.append("notes", form.notes.trim());
+
       payload.append("requestType", "photo-to-3d");
+
       payload.append("photoPermission", String(form.permission));
 
       photos.forEach((photo) => {
@@ -404,29 +480,39 @@ export default function PhotoTo3DForm() {
 
       const response = await fetch(buildApiUrl("/figurine-requests"), {
         method: "POST",
+
         body: payload,
       });
 
       const result = await response.json().catch(() => ({}));
+
       if (!response.ok) {
-        throw new Error(result.message || "We couldn't send your request. Please try again later.");
+        throw new Error(
+          result.message ||
+            "We couldn't send your request. Please try again later.",
+        );
       }
 
       setStatus({
         type: "success",
-        message: result.message || "Your figurine request has been sent successfully. Our team will review your photos and contact you.",
+
+        message:
+          result.message ||
+          "Your figurine request has been sent successfully. Our team will review your photos and contact you.",
       });
 
       setPhotos([]);
+
       setForm(INITIAL_FORM);
+
       setSelectedStyle("realistic");
+
       setErrors({});
     } catch (error) {
       setStatus({
         type: "error",
-        message:
-          error.message ||
-          "Something went wrong. Please try again.",
+
+        message: error.message || "Something went wrong. Please try again.",
       });
     } finally {
       setIsSubmitting(false);
@@ -438,9 +524,7 @@ export default function PhotoTo3DForm() {
     FIGURINE_STYLES[0];
 
   const displayedHeight =
-    form.height === "Custom"
-      ? `${form.customHeight || "—"} cm`
-      : form.height;
+    form.height === "Custom" ? `${form.customHeight || "—"} cm` : form.height;
 
   return (
     <section
@@ -449,19 +533,14 @@ export default function PhotoTo3DForm() {
       aria-label="Photo to 3D figurine request form"
     >
       <div className="p3d-form__layout">
-        <form
-          className="p3d-form"
-          onSubmit={handleSubmit}
-          noValidate
-        >
+        <form className="p3d-form" onSubmit={handleSubmit} noValidate>
           {/* Step 1: Photos */}
+
           <section
             className="p3d-form__panel p3d-form__panel--photos"
             data-p3d-reveal
           >
-            <FormSectionHeading number="1">
-              Reference photos
-            </FormSectionHeading>
+            <FormSectionHeading number="1">Reference photos</FormSectionHeading>
 
             <label className="p3d-field-label">
               Photos of the person or pet
@@ -479,8 +558,11 @@ export default function PhotoTo3DForm() {
                   <Check size={15} />
                   Works best
                 </strong>
+
                 <p>✓ Clear, well-lit face</p>
+
                 <p>✓ Front and side angles</p>
+
                 <p>✓ Whole outfit if you want it</p>
               </div>
 
@@ -489,26 +571,23 @@ export default function PhotoTo3DForm() {
                   <X size={15} />
                   Avoid
                 </strong>
+
                 <p>× Blurry or very dark photos</p>
+
                 <p>× Faces covered by sunglasses or hands</p>
+
                 <p>× Group shots without saying who</p>
               </div>
             </div>
           </section>
 
           {/* Step 2: Style and size */}
-          <section
-            className="p3d-form__panel"
-            data-p3d-reveal
-          >
-            <FormSectionHeading number="2">
-              Style &amp; size
-            </FormSectionHeading>
+
+          <section className="p3d-form__panel" data-p3d-reveal>
+            <FormSectionHeading number="2">Style &amp; size</FormSectionHeading>
 
             <fieldset className="p3d-style-fieldset">
-              <legend className="p3d-field-label">
-                Figurine style
-              </legend>
+              <legend className="p3d-field-label">Figurine style</legend>
 
               <div className="p3d-style-grid">
                 {FIGURINE_STYLES.map((style) => (
@@ -520,6 +599,7 @@ export default function PhotoTo3DForm() {
                     }`}
                     onClick={() => {
                       setSelectedStyle(style.id);
+
                       setStatus({ type: "", message: "" });
                     }}
                     aria-pressed={selectedStyle === style.id}
@@ -527,6 +607,7 @@ export default function PhotoTo3DForm() {
                     <FigurineIllustration variant={style.className} />
 
                     <strong>{style.name}</strong>
+
                     <span>{style.description}</span>
                   </button>
                 ))}
@@ -548,10 +629,13 @@ export default function PhotoTo3DForm() {
                     onClick={() => {
                       setForm((current) => ({
                         ...current,
+
                         height,
                       }));
+
                       setErrors((current) => ({
                         ...current,
+
                         customHeight: "",
                       }));
                     }}
@@ -564,9 +648,8 @@ export default function PhotoTo3DForm() {
 
             {form.height === "Custom" && (
               <div className="p3d-field p3d-field--custom-height">
-                <label htmlFor="p3d-custom-height">
-                  Custom height (cm)
-                </label>
+                <label htmlFor="p3d-custom-height">Custom height (cm)</label>
+
                 <input
                   id="p3d-custom-height"
                   name="customHeight"
@@ -578,10 +661,9 @@ export default function PhotoTo3DForm() {
                   placeholder="Enter height in cm"
                   aria-invalid={Boolean(errors.customHeight)}
                 />
+
                 {errors.customHeight && (
-                  <span className="p3d-field-error">
-                    {errors.customHeight}
-                  </span>
+                  <span className="p3d-field-error">{errors.customHeight}</span>
                 )}
               </div>
             )}
@@ -589,6 +671,7 @@ export default function PhotoTo3DForm() {
             <div className="p3d-fields-grid p3d-fields-grid--three">
               <div className="p3d-field">
                 <label htmlFor="p3d-quantity">Quantity</label>
+
                 <input
                   id="p3d-quantity"
                   name="quantity"
@@ -600,15 +683,15 @@ export default function PhotoTo3DForm() {
                   aria-invalid={Boolean(errors.quantity)}
                   required
                 />
+
                 {errors.quantity && (
-                  <span className="p3d-field-error">
-                    {errors.quantity}
-                  </span>
+                  <span className="p3d-field-error">{errors.quantity}</span>
                 )}
               </div>
 
               <div className="p3d-field">
                 <label htmlFor="p3d-people">In the figurine</label>
+
                 <select
                   id="p3d-people"
                   name="people"
@@ -616,19 +699,26 @@ export default function PhotoTo3DForm() {
                   onChange={updateForm}
                 >
                   <option>1 person</option>
+
                   <option>2 people</option>
+
                   <option>3 people</option>
+
                   <option>4 people</option>
+
                   <option>5+ people</option>
+
                   <option>Pet</option>
+
                   <option>Person and pet</option>
                 </select>
               </div>
 
               <div className="p3d-field">
                 <label htmlFor="p3d-needed-by">
-                  Needed by <span className="p3d-optional">Optional</span>
+                  Needed by <span className="p3d-optional">(Optional)</span>
                 </label>
+
                 <input
                   id="p3d-needed-by"
                   name="neededBy"
@@ -637,18 +727,18 @@ export default function PhotoTo3DForm() {
                   onChange={updateForm}
                   aria-invalid={Boolean(errors.neededBy)}
                 />
+
                 {errors.neededBy && (
-                  <span className="p3d-field-error">
-                    {errors.neededBy}
-                  </span>
+                  <span className="p3d-field-error">{errors.neededBy}</span>
                 )}
               </div>
             </div>
 
             <div className="p3d-field p3d-field--notes">
               <label htmlFor="p3d-notes">
-                Notes <span className="p3d-optional">Optional</span>
+                Notes <span className="p3d-optional">(Optional)</span>
               </label>
+
               <textarea
                 id="p3d-notes"
                 name="notes"
@@ -661,17 +751,17 @@ export default function PhotoTo3DForm() {
           </section>
 
           {/* Step 3: Contact details */}
+
           <section
             className="p3d-form__panel p3d-form__panel--contact"
             data-p3d-reveal
           >
-            <FormSectionHeading number="3">
-              Your details
-            </FormSectionHeading>
+            <FormSectionHeading number="3">Your details</FormSectionHeading>
 
             <div className="p3d-fields-grid p3d-fields-grid--three">
               <div className="p3d-field">
                 <label htmlFor="p3d-name">Name</label>
+
                 <input
                   id="p3d-name"
                   name="name"
@@ -682,15 +772,15 @@ export default function PhotoTo3DForm() {
                   aria-invalid={Boolean(errors.name)}
                   required
                 />
+
                 {errors.name && (
-                  <span className="p3d-field-error">
-                    {errors.name}
-                  </span>
+                  <span className="p3d-field-error">{errors.name}</span>
                 )}
               </div>
 
               <div className="p3d-field">
                 <label htmlFor="p3d-email">Email</label>
+
                 <input
                   id="p3d-email"
                   name="email"
@@ -698,19 +788,19 @@ export default function PhotoTo3DForm() {
                   autoComplete="email"
                   value={form.email}
                   onChange={updateForm}
-                  placeholder="name@example.com"
+                  placeholder="name\@example.com"
                   aria-invalid={Boolean(errors.email)}
                   required
                 />
+
                 {errors.email && (
-                  <span className="p3d-field-error">
-                    {errors.email}
-                  </span>
+                  <span className="p3d-field-error">{errors.email}</span>
                 )}
               </div>
 
               <div className="p3d-field">
                 <label htmlFor="p3d-phone">Phone / WhatsApp</label>
+
                 <input
                   id="p3d-phone"
                   name="phone"
@@ -722,10 +812,9 @@ export default function PhotoTo3DForm() {
                   aria-invalid={Boolean(errors.phone)}
                   required
                 />
+
                 {errors.phone && (
-                  <span className="p3d-field-error">
-                    {errors.phone}
-                  </span>
+                  <span className="p3d-field-error">{errors.phone}</span>
                 )}
               </div>
             </div>
@@ -738,16 +827,15 @@ export default function PhotoTo3DForm() {
                 onChange={updateForm}
                 aria-invalid={Boolean(errors.permission)}
               />
+
               <span>
-                I have permission to use these photos, and I understand this
-                is a request for review — not an order.
+                I have permission to use these photos, and I understand this is
+                a request for review — not an order.
               </span>
             </label>
 
             {errors.permission && (
-              <p className="p3d-field-error">
-                {errors.permission}
-              </p>
+              <p className="p3d-field-error">{errors.permission}</p>
             )}
 
             {status.message && (
@@ -786,11 +874,9 @@ export default function PhotoTo3DForm() {
         </form>
 
         {/* Sticky summary */}
+
         <aside className="p3d-form__sidebar">
-          <section
-            className="p3d-preview-card"
-            data-p3d-reveal
-          >
+          <section className="p3d-preview-card" data-p3d-reveal>
             <h3>Your design preview</h3>
 
             <div className="p3d-preview-card__canvas">
@@ -803,7 +889,9 @@ export default function PhotoTo3DForm() {
               ) : (
                 <div className="p3d-preview-card__empty">
                   <ImageIcon size={30} strokeWidth={1.5} />
+
                   <strong>Appears here after review</strong>
+
                   <p>
                     We'll notify you when your first preview is ready in My
                     Account.
@@ -813,52 +901,59 @@ export default function PhotoTo3DForm() {
             </div>
           </section>
 
-          <section
-            className="p3d-selected-card"
-            data-p3d-reveal
-          >
+          <section className="p3d-selected-card" data-p3d-reveal>
             <h3>Selected</h3>
 
             <dl>
               <div>
                 <dt>Style</dt>
+
                 <dd>{selectedStyleInfo.name}</dd>
               </div>
+
               <div>
                 <dt>Height</dt>
+
                 <dd>{displayedHeight}</dd>
               </div>
+
               <div>
                 <dt>Photos</dt>
+
                 <dd>{photos.length}</dd>
               </div>
+
               <div>
                 <dt>Quantity</dt>
+
                 <dd>{form.quantity || "—"}</dd>
               </div>
+
               <div>
                 <dt>People / subject</dt>
+
                 <dd>{form.people}</dd>
               </div>
+
               <div>
                 <dt>Price</dt>
+
                 <dd>Quoted after preview</dd>
               </div>
             </dl>
           </section>
 
-          <section
-            className="p3d-review-card"
-            data-p3d-reveal
-          >
+          <section className="p3d-review-card" data-p3d-reveal>
             <span className="p3d-review-card__icon">
               <UserRound size={20} />
             </span>
+
             <div>
               <strong>Made for you</strong>
+
               <p>
-                We'll review your photos, prepare a design preview, and
-                confirm the quote before you place an order.
+                We'll review your photos, prepare a design preview, and confirm
+                the quote before you place an order.
               </p>
             </div>
           </section>

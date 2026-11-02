@@ -1,7 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Upload, Box, CheckCircle2 } from "lucide-react";
+import {
+  ArrowRight,
+  Upload,
+  Box,
+  CheckCircle2,
+} from "lucide-react";
 import "./HomeCustomPrinting.css";
+
+/* ==========================================
+   CUSTOM PRINTING STEPS
+========================================== */
 
 const steps = [
   {
@@ -21,9 +30,17 @@ const steps = [
   },
 ];
 
+/* ==========================================
+   3D CUBE ILLUSTRATION
+========================================== */
+
 function CubeIllustration() {
   return (
-    <div className="hcustom-cube-scene" aria-label="Illustration of a 3D printed cube">
+    <div
+      className="hcustom-cube-scene"
+      role="img"
+      aria-label="Illustration of a 3D printed cube"
+    >
       <span className="hcustom-cube-shadow" />
 
       <div className="hcustom-cube">
@@ -39,12 +56,21 @@ function CubeIllustration() {
   );
 }
 
+/* ==========================================
+   FILE PREVIEW
+========================================== */
+
 function FilePreview() {
   return (
     <div className="hcustom-preview">
       <div className="hcustom-preview__top">
-        <span>bracket-v2.stl</span>
-        <span className="hcustom-preview__label">3D preview</span>
+        <span className="hcustom-preview__filename">
+          bracket-v2.stl
+        </span>
+
+        <span className="hcustom-preview__label">
+          3D preview
+        </span>
       </div>
 
       <div className="hcustom-preview__canvas">
@@ -54,6 +80,7 @@ function FilePreview() {
       <div className="hcustom-preview__metadata">
         <span>≈ 84 × 40 × 22 mm</span>
         <span>PETG suggested</span>
+
         <span className="hcustom-preview__status">
           <span className="hcustom-preview__status-dot" />
           Waiting for review
@@ -63,20 +90,50 @@ function FilePreview() {
   );
 }
 
+/* ==========================================
+   PROCESS STEP
+========================================== */
+
+function ProcessStep({ step }) {
+  return (
+    <div className="hcustom-step">
+      <span className="hcustom-step__number">
+        {step.number}
+      </span>
+
+      <div className="hcustom-step__copy">
+        <h3>{step.title}</h3>
+        <p>{step.description}</p>
+      </div>
+
+      <CheckCircle2
+        className="hcustom-step__check"
+        size={17}
+        aria-hidden="true"
+      />
+    </div>
+  );
+}
+
+/* ==========================================
+   HOME CUSTOM PRINTING
+========================================== */
+
 export default function HomeCustomPrinting() {
   const sectionRef = useRef(null);
   const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
     const section = sectionRef.current;
+
     if (!section) return undefined;
 
-    const motionQuery = window.matchMedia(
+    const prefersReducedMotion = window.matchMedia(
       "(prefers-reduced-motion: reduce)"
-    );
+    ).matches;
 
     if (
-      motionQuery.matches ||
+      prefersReducedMotion ||
       !("IntersectionObserver" in window)
     ) {
       setIsVisible(true);
@@ -85,11 +142,14 @@ export default function HomeCustomPrinting() {
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        setIsVisible(entry.isIntersecting);
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+          observer.unobserve(entry.target);
+        }
       },
       {
-        threshold: 0.2,
-        rootMargin: "0px 0px -40px 0px",
+        threshold: 0.08,
+        rootMargin: "0px 0px -25px 0px",
       }
     );
 
@@ -108,11 +168,15 @@ export default function HomeCustomPrinting() {
     >
       <div className="hcustom-container">
         <div className="hcustom-layout">
+
+          {/* LEFT SIDE — 3D PREVIEW */}
           <div className="hcustom-visual hcustom-reveal hcustom-reveal--left">
             <FilePreview />
           </div>
 
+          {/* RIGHT SIDE — CONTENT */}
           <div className="hcustom-content hcustom-reveal hcustom-reveal--right">
+
             <span className="hcustom-eyebrow">
               CUSTOM 3D PRINTING
             </span>
@@ -129,44 +193,39 @@ export default function HomeCustomPrinting() {
               quote — you decide before anything is printed.
             </p>
 
-            <div className="hcustom-formats" aria-label="Supported file formats">
+            {/* SUPPORTED FORMATS */}
+            <div
+              className="hcustom-formats"
+              aria-label="Supported file formats"
+            >
               <span>STL</span>
               <span>3MF</span>
               <span>OBJ</span>
             </div>
 
-            <div className="hcustom-steps">
-              {steps.map((step, index) => (
-                <div
-                  className="hcustom-step"
+            {/* THREE PROCESS STEPS */}
+            <div
+              className="hcustom-steps"
+              aria-label="Custom printing process"
+            >
+              {steps.map((step) => (
+                <ProcessStep
                   key={step.number}
-                  style={{ "--step-index": index }}
-                >
-                  <span className="hcustom-step__number">
-                    {step.number}
-                  </span>
-
-                  <div className="hcustom-step__copy">
-                    <h3>{step.title}</h3>
-                    <p>{step.description}</p>
-                  </div>
-
-                  <CheckCircle2
-                    className="hcustom-step__check"
-                    size={17}
-                    aria-hidden="true"
-                  />
-                </div>
+                  step={step}
+                />
               ))}
             </div>
 
+            {/* ACTION BUTTONS */}
             <div className="hcustom-actions">
               <Link
                 to="/custom-printing"
                 className="hcustom-button hcustom-button--primary"
               >
                 <Upload size={16} aria-hidden="true" />
-                Upload my file
+
+                <span>Upload my file</span>
+
                 <ArrowRight size={15} aria-hidden="true" />
               </Link>
 
@@ -175,9 +234,11 @@ export default function HomeCustomPrinting() {
                 className="hcustom-button hcustom-button--secondary"
               >
                 <Box size={16} aria-hidden="true" />
-                No file? Design with us
+
+                <span>No file? Design with us</span>
               </Link>
             </div>
+
           </div>
         </div>
       </div>

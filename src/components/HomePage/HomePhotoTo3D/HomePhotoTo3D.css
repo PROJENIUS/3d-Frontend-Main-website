@@ -672,3 +672,116 @@
     transform: none;
   }
 }
+
+/* ==========================================
+   PROCESS CARDS — 4 COLUMNS × 2 ROWS
+========================================== */
+
+.home-photo-3d__steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-auto-rows: minmax(115px, auto);
+  align-items: stretch;
+  gap: 9px;
+  margin-top: 18px;
+}
+
+.home-photo-3d__step {
+  display: flex;
+  min-width: 0;
+  min-height: 115px;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 13px 11px;
+  border: 1px solid var(--hp3d-border);
+  border-radius: 15px;
+  background: #fff;
+  transition:
+    opacity 500ms ease,
+    transform 260ms ease,
+    border-color 260ms ease,
+    box-shadow 260ms ease;
+}
+
+.home-photo-3d__step:hover {
+  transform: translateY(-4px);
+  border-color: #a5dfe9;
+  box-shadow: 0 10px 22px rgb(11 27 58 / 7%);
+}
+
+.home-photo-3d__step-number {
+  margin-bottom: 7px;
+  color: var(--hp3d-teal);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.home-photo-3d__step h3 {
+  margin: 0 0 5px;
+  color: var(--hp3d-navy);
+  font-size: 13px;
+  font-weight: 750;
+  line-height: 1.35;
+}
+
+.home-photo-3d__step p {
+  margin: 0;
+  color: var(--hp3d-muted);
+  font-size: 11px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+/* ==========================================
+   MOBILE — 2 COLUMNS × 4 ROWS
+========================================== */
+
+@media (max-width: 600px) {
+  .home-photo-3d__steps {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: minmax(100px, auto);
+    gap: 9px;
+    margin-top: 14px;
+  }
+
+  .home-photo-3d__step {
+    min-height: 100px;
+    padding: 12px;
+    border-radius: 13px;
+  }
+
+  .home-photo-3d__step-number {
+    font-size: 10px;
+  }
+
+  .home-photo-3d__step h3 {
+    font-size: 13px;
+  }
+
+  .home-photo-3d__step p {
+    font-size: 11px;
+  }
+}
+
+/* ==========================================
+   SMALL MOBILE
+========================================== */
+
+@media (max-width: 380px) {
+  .home-photo-3d__steps {
+    gap: 7px;
+  }
+
+  .home-photo-3d__step {
+    min-height: 94px;
+    padding: 9px;
+  }
+
+  .home-photo-3d__step h3 {
+    font-size: 12px;
+  }
+
+  .home-photo-3d__step p {
+    font-size: 10px;
+  }
+}

@@ -95,6 +95,7 @@ function UploadArea({
   onRemove,
   error,
   maxFiles,
+  optional = false,
 }) {
   const inputRef = useRef(null);
   const [isDragging, setIsDragging] = useState(false);
@@ -115,8 +116,9 @@ function UploadArea({
 
   return (
     <div className="pmf-upload-group">
-      <label className="pmf-field-label" htmlFor={id}>
-        {label}
+      <label className="pmf-field-label pmf-field-label--inline" htmlFor={id}>
+        <span className="pmf-field-label__text">{label}</span>
+        {optional && <span className="pmf-optional">(Optional)</span>}
       </label>
 
       <div
@@ -617,8 +619,10 @@ export default function PrintMyFile() {
               </div>
 
               <div className="pmf-field">
-                <label htmlFor="pmf-colour">Colour</label>
-                <span className="pmf-optional">Optional</span>
+                <label htmlFor="pmf-colour" className="pmf-question-label">
+                  <span>Colour</span>
+                  <span className="pmf-optional">(Optional)</span>
+                </label>
                 <input
                   id="pmf-colour"
                   name="colour"
@@ -644,10 +648,10 @@ export default function PrintMyFile() {
               </div>
 
               <div className="pmf-field">
-                <label htmlFor="pmf-size">
-                  Approx. size (L × W × H mm)
+                <label htmlFor="pmf-size" className="pmf-question-label">
+                  <span>Approx. size (L × W × H mm)</span>
+                  <span className="pmf-optional">(Optional)</span>
                 </label>
-                <span className="pmf-optional">Optional</span>
                 <input
                   id="pmf-size"
                   name="size"
@@ -686,8 +690,10 @@ export default function PrintMyFile() {
             </fieldset>
 
             <div className="pmf-field pmf-instructions-field">
-              <label htmlFor="pmf-instructions">Instructions</label>
-              <span className="pmf-optional">Optional</span>
+              <label htmlFor="pmf-instructions" className="pmf-question-label">
+                <span>Instructions</span>
+                <span className="pmf-optional">(Optional)</span>
+              </label>
               <textarea
                 id="pmf-instructions"
                 name="instructions"
@@ -701,6 +707,7 @@ export default function PrintMyFile() {
             <UploadArea
               id="pmf-reference-upload"
               label="Reference images"
+              optional
               hint="Images, PDF, SVG, 3D files or a names list · up to 25 MB each"
               accept={REFERENCE_EXTENSIONS.join(",")}
               multiple

@@ -21,71 +21,57 @@ const features = [
   },
 ];
 
-function FigurineIllustration() {
-  return (
-    <div className="who-art who-art--figurine" aria-hidden="true">
-      <div className="who-art__figurine">
-        <div className="who-art__head">
-          <span className="who-art__head-highlight" />
-        </div>
+/* ==========================================
+   FOUR REAL PRODUCT IMAGES
+========================================== */
 
-        <div className="who-art__body" />
+const whoImages = [
+  {
+    src: "/images/who-figurine.jpg",
+    alt: "Custom 3D printed figurine",
+  },
+  {
+    src: "/images/who-character.jpg",
+    alt: "3D printed character model",
+  },
+  {
+    src: "/images/who-custom-product.jpg",
+    alt: "Custom 3D printed product",
+  },
+  {
+    src: "/images/who-phone-stand.jpg",
+    alt: "3D printed phone stand",
+  },
+];
 
-        <div className="who-art__base" />
-      </div>
-
-      <div className="who-art__shadow" />
-    </div>
-  );
-}
-
-function CharacterIllustration() {
-  return (
-    <div className="who-art who-art--character" aria-hidden="true">
-      <div className="who-art__character">
-        <span className="who-art__eye who-art__eye--left" />
-        <span className="who-art__eye who-art__eye--right" />
-        <span className="who-art__spot who-art__spot--one" />
-        <span className="who-art__spot who-art__spot--two" />
-      </div>
-
-      <div className="who-art__character-neck" />
-      <div className="who-art__shadow" />
-    </div>
-  );
-}
-
-function PhoneIllustration() {
-  return (
-    <div className="who-art who-art--phone" aria-hidden="true">
-      <div className="who-art__phone">
-        <div className="who-art__phone-screen" />
-      </div>
-
-      <div className="who-art__phone-stand" />
-      <div className="who-art__phone-base" />
-      <div className="who-art__shadow" />
-    </div>
-  );
-}
+/* ==========================================
+   FOUR-IMAGE GALLERY
+========================================== */
 
 function IllustrationGrid() {
   return (
-    <div className="who-visuals" aria-label="Examples of 3D printed designs">
-      <div className="who-visuals__item who-visuals__item--one">
-        <FigurineIllustration />
-      </div>
-
-      <div className="who-visuals__item who-visuals__item--two">
-        <CharacterIllustration />
-      </div>
-
-      <div className="who-visuals__item who-visuals__item--three">
-        <PhoneIllustration />
-      </div>
+    <div className="who-visuals" aria-label="Our 3D printed products">
+      {whoImages.map((image, index) => (
+        <div
+          className="who-visuals__item"
+          key={image.src}
+        >
+          <img
+            className="who-visuals__image"
+            src={image.src}
+            alt={image.alt}
+            loading={index === 0 ? "eager" : "lazy"}
+            decoding="async"
+          />
+        </div>
+      ))}
     </div>
   );
 }
+
+/* ==========================================
+   HOME WHO WE ARE
+========================================== */
 
 export default function HomeWhoWeAre() {
   const sectionRef = useRef(null);
@@ -96,8 +82,13 @@ export default function HomeWhoWeAre() {
 
     if (!section) return;
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches
+      prefersReducedMotion ||
+      !("IntersectionObserver" in window)
     ) {
       setIsVisible(true);
       return;
@@ -128,11 +119,15 @@ export default function HomeWhoWeAre() {
       aria-labelledby="home-who-title"
     >
       <div className="home-who__container">
+
+        {/* LEFT SIDE — FOUR PRODUCT IMAGES */}
         <div className="home-who__visual reveal-item reveal-item--visual">
           <IllustrationGrid />
         </div>
 
+        {/* RIGHT SIDE — CONTENT */}
         <div className="home-who__content">
+
           <span className="home-who__eyebrow reveal-item reveal-item--1">
             WHO WE ARE
           </span>
@@ -142,8 +137,8 @@ export default function HomeWhoWeAre() {
             className="home-who__title reveal-item reveal-item--2"
           >
             A studio that treats every
-            <br className="home-who__desktop-break" /> print like it's the
-            only one.
+            <br className="home-who__desktop-break" />
+            {" "}print like it's the only one.
           </h2>
 
           <p className="home-who__description reveal-item reveal-item--3">
@@ -153,6 +148,7 @@ export default function HomeWhoWeAre() {
             for one person or a whole event.
           </p>
 
+          {/* FEATURES */}
           <ul className="home-who__features">
             {features.map((feature, index) => (
               <li
@@ -176,6 +172,7 @@ export default function HomeWhoWeAre() {
             ))}
           </ul>
 
+          {/* ABOUT BUTTON */}
           <Link
             to="/about"
             className="home-who__button reveal-item reveal-item--7"
@@ -183,6 +180,7 @@ export default function HomeWhoWeAre() {
             More about us
             <ArrowRight size={16} aria-hidden="true" />
           </Link>
+
         </div>
       </div>
     </section>
