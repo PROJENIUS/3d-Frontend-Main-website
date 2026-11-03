@@ -183,19 +183,19 @@ export default function ContactPage() {
           <div className="contact-details-card contact-reveal">
             <p>
               <span>Email</span>
-              <strong>Contact details coming soon</strong>
+              <strong>teamprojenius@gmail.com</strong>
             </p>
             <p>
               <span>Phone</span>
-              <strong>Contact details coming soon</strong>
+              <strong>+91 89254 50473</strong>
             </p>
             <p>
               <span>Studio</span>
-              <strong>ProJenius 3D</strong>
+              <strong>Madurai, Tamil Nadu</strong>
             </p>
             <p>
               <span>Hours</span>
-              <strong>Contact us to confirm</strong>
+              <strong>24/7 Service</strong>
             </p>
           </div>
 

@@ -1,5 +1,9 @@
 import { Link } from "react-router-dom";
+import { ExternalLink } from "lucide-react";
+import logo from "../../assets/Navbar/logo.png";
 import "./Footer.css";
+
+const COMPANY_WEBSITE = "https://projenius.in/";
 
 const quickLinks = [
   { label: "Home", path: "/" },
@@ -64,28 +68,27 @@ function FooterLinkColumn({ title, links }) {
   );
 }
 
-function BrandLogo() {
-  return (
-    <span className="pj-footer__logo" aria-hidden="true">
-      <span className="pj-footer__logo-dot" />
-      <span className="pj-footer__logo-line pj-footer__logo-line--one" />
-      <span className="pj-footer__logo-line pj-footer__logo-line--two" />
-      <span className="pj-footer__logo-line pj-footer__logo-line--three" />
-    </span>
-  );
-}
-
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   return (
     <footer className="pj-footer">
       <div className="pj-footer__container">
+        {/* MAIN FOOTER */}
         <div className="pj-footer__main">
-          {/* Brand section */}
+          {/* BRAND */}
           <div className="pj-footer__brand-column">
-            <Link to="/" className="pj-footer__brand">
-              <BrandLogo />
+            <Link
+              to="/"
+              className="pj-footer__brand"
+              aria-label="ProJenius 3D Printing Home"
+            >
+              <img
+                src={logo}
+                alt="ProJenius Logo"
+                className="pj-footer__logo-image"
+                loading="lazy"
+              />
 
               <span className="pj-footer__brand-name">
                 ProJenius <strong>3D</strong>
@@ -93,15 +96,16 @@ export default function Footer() {
             </Link>
 
             <p className="pj-footer__description">
-              Ready-made 3D prints, personalised gifts and custom printing
-              from your files — made layer by layer, checked by a person.
+              Ready-made 3D prints, personalised gifts and custom printing from
+              your files — made layer by layer, checked by a person.
             </p>
 
             <Link to="/contact" className="pj-footer__contact-link">
-              Have a project in mind? <span>Let's talk ↗</span>
+              Have a project in mind?
+              <span>Let's talk ↗</span>
             </Link>
 
-            <nav className="pj-footer__socials" aria-label="Social media">
+            <nav className="pj-footer__socials" aria-label="Social media links">
               {socialLinks.map(({ label, shortLabel, href }) => (
                 <a
                   key={label}
@@ -118,15 +122,17 @@ export default function Footer() {
             </nav>
           </div>
 
-          {/* Navigation columns */}
+          {/* QUICK LINKS */}
           <FooterLinkColumn title="Quick links" links={quickLinks} />
 
+          {/* SHOP */}
           <FooterLinkColumn title="Shop" links={shopLinks} />
 
+          {/* SERVICES */}
           <FooterLinkColumn title="Services" links={serviceLinks} />
         </div>
 
-        {/* Footer bottom */}
+        {/* FOOTER BOTTOM */}
         <div className="pj-footer__bottom">
           <p className="pj-footer__copyright">
             © {currentYear} ProJenius 3D Printing. All rights reserved.
@@ -136,16 +142,19 @@ export default function Footer() {
             <Link to="/shipping">Shipping</Link>
             <Link to="/returns">Returns &amp; Refunds</Link>
             <Link to="/privacy">Privacy</Link>
-
-            <a
-              href="https://projenius.com/"
-              className="pj-footer__company-link"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              ProJenius company website <span aria-hidden="true">↗</span>
-            </a>
           </nav>
+
+          {/* COMPANY WEBSITE BUTTON */}
+          <a
+            href={COMPANY_WEBSITE}
+            className="pj-footer__company-button"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Visit the ProJenius company website"
+          >
+            <span>Visit ProJenius Website</span>
+            <ExternalLink size={16} aria-hidden="true" />
+          </a>
         </div>
       </div>
     </footer>

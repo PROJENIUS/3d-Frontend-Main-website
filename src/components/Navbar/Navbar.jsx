@@ -1,4 +1,3 @@
-
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link, NavLink, useLocation, useNavigate } from "react-router-dom";
 import {
@@ -12,6 +11,7 @@ import {
 
 import "./Navbar.css";
 import logo from "../../assets/Navbar/logo.png";
+import { useCart } from "../../context/CartContext.jsx";
 
 // ============================================
 // MEGA MENU DATA
@@ -171,11 +171,7 @@ const CART_STORAGE_KEYS = [
   "pj_cart",
 ];
 
-const CART_UPDATE_EVENTS = [
-  "cartUpdated",
-  "cart:updated",
-  "cart:changed",
-];
+const CART_UPDATE_EVENTS = ["cartUpdated", "cart:updated", "cart:changed"];
 
 // ============================================
 // CART DATA HELPERS
@@ -228,13 +224,11 @@ function readCartCount() {
 
       const count = items.reduce((total, item) => {
         const quantity = Number(
-          item?.quantity ?? item?.qty ?? item?.count ?? 1
+          item?.quantity ?? item?.qty ?? item?.count ?? 1,
         );
 
         const validQuantity =
-          Number.isFinite(quantity) && quantity >= 0
-            ? quantity
-            : 1;
+          Number.isFinite(quantity) && quantity >= 0 ? quantity : 1;
 
         return total + validQuantity;
       }, 0);
@@ -268,10 +262,7 @@ function useCartCount() {
     window.addEventListener("focus", refreshCartCount);
     window.addEventListener("pageshow", refreshCartCount);
 
-    document.addEventListener(
-      "visibilitychange",
-      refreshCartCount
-    );
+    document.addEventListener("visibilitychange", refreshCartCount);
 
     CART_UPDATE_EVENTS.forEach((eventName) => {
       window.addEventListener(eventName, refreshCartCount);
@@ -282,10 +273,7 @@ function useCartCount() {
       window.removeEventListener("focus", refreshCartCount);
       window.removeEventListener("pageshow", refreshCartCount);
 
-      document.removeEventListener(
-        "visibilitychange",
-        refreshCartCount
-      );
+      document.removeEventListener("visibilitychange", refreshCartCount);
 
       CART_UPDATE_EVENTS.forEach((eventName) => {
         window.removeEventListener(eventName, refreshCartCount);
@@ -304,7 +292,7 @@ function canUseDesktopHover() {
   if (typeof window === "undefined") return false;
 
   return window.matchMedia(
-    "(hover: hover) and (pointer: fine) and (min-width: 981px)"
+    "(hover: hover) and (pointer: fine) and (min-width: 981px)",
   ).matches;
 }
 
@@ -312,14 +300,7 @@ function canUseDesktopHover() {
 // MEGA MENU COMPONENT
 // ============================================
 
-function MegaMenu({
-  data,
-  onClose,
-  onNavigate,
-  onMenuEnter,
-  onMenuLeave,
-  id,
-}) {
+function MegaMenu({ data, onClose, onNavigate, onMenuEnter, onMenuLeave, id }) {
   if (!data) return null;
 
   return (
@@ -333,9 +314,7 @@ function MegaMenu({
       <div className="pj-mega-menu__inner">
         <div className="pj-mega-menu__main">
           <div className="pj-mega-menu__heading">
-            <p className="pj-mega-menu__label">
-              {data.label}
-            </p>
+            <p className="pj-mega-menu__label">{data.label}</p>
 
             <button
               type="button"
@@ -358,9 +337,7 @@ function MegaMenu({
                 onClick={onNavigate}
               >
                 <span className="pj-mega-menu__item-content">
-                  <span className="pj-mega-menu__item-title">
-                    {item.title}
-                  </span>
+                  <span className="pj-mega-menu__item-title">{item.title}</span>
 
                   <span className="pj-mega-menu__item-description">
                     {item.description}
@@ -396,10 +373,7 @@ function MegaMenu({
               <ArrowRight size={16} aria-hidden="true" />
             </Link>
 
-            <span
-              className="pj-mega-menu__promo-decoration"
-              aria-hidden="true"
-            >
+            <span className="pj-mega-menu__promo-decoration" aria-hidden="true">
               {data.promo.decoration}
             </span>
           </aside>
@@ -426,11 +400,9 @@ export default function Navbar() {
   const searchInputRef = useRef(null);
   const menuCloseTimerRef = useRef(null);
 
-  const cartCount = useCartCount();
+  const { count: cartCount, toast, dismissToast } = useCart();
 
-  const activeMenuId = activeMenu
-    ? `pj-mega-menu-${activeMenu}`
-    : undefined;
+  const activeMenuId = activeMenu ? `pj-mega-menu-${activeMenu}` : undefined;
 
   // ============================================
   // DROPDOWN CLOSE TIMER
@@ -480,11 +452,7 @@ export default function Navbar() {
       left: 0,
       behavior: "auto",
     });
-  }, [
-    location.pathname,
-    location.search,
-    cancelMenuClose,
-  ]);
+  }, [location.pathname, location.search, cancelMenuClose]);
 
   // ============================================
   // KEYBOARD AND OUTSIDE CLICK
@@ -501,10 +469,7 @@ export default function Navbar() {
     };
 
     const handlePointerDown = (event) => {
-      if (
-        navbarRef.current &&
-        !navbarRef.current.contains(event.target)
-      ) {
+      if (navbarRef.current && !navbarRef.current.contains(event.target)) {
         cancelMenuClose();
         setActiveMenu(null);
         setMobileOpen(false);
@@ -517,10 +482,7 @@ export default function Navbar() {
 
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      document.removeEventListener(
-        "pointerdown",
-        handlePointerDown
-      );
+      document.removeEventListener("pointerdown", handlePointerDown);
     };
   }, [cancelMenuClose]);
 
@@ -573,9 +535,7 @@ export default function Navbar() {
     }
 
     // Touch devices open and close by tapping.
-    setActiveMenu((current) =>
-      current === menu ? null : menu
-    );
+    setActiveMenu((current) => (current === menu ? null : menu));
   };
 
   // ============================================
@@ -589,11 +549,7 @@ export default function Navbar() {
 
     closeAll();
 
-    navigate(
-      query
-        ? `/shop?search=${encodeURIComponent(query)}`
-        : "/shop"
-    );
+    navigate(query ? `/shop?search=${encodeURIComponent(query)}` : "/shop");
 
     window.scrollTo({
       top: 0,
@@ -639,19 +595,10 @@ export default function Navbar() {
       onMouseLeave={handleNavbarMouseLeave}
     >
       <div className="pj-navbar__bar">
-
         {/* BRAND: click logo or name to reload homepage */}
-        <a
-          href="/"
-          className="pj-navbar__brand"
-          aria-label="ProJenius 3D home"
-        >
+        <a href="/" className="pj-navbar__brand" aria-label="ProJenius 3D home">
           <span className="pj-navbar__logo-wrap">
-            <img
-              src={logo}
-              alt="ProJenius"
-              className="pj-navbar__logo"
-            />
+            <img src={logo} alt="ProJenius" className="pj-navbar__logo" />
           </span>
 
           <span className="pj-navbar__brand-text">
@@ -663,9 +610,7 @@ export default function Navbar() {
         <button
           type="button"
           className="pj-navbar__mobile-toggle"
-          aria-label={
-            mobileOpen ? "Close navigation" : "Open navigation"
-          }
+          aria-label={mobileOpen ? "Close navigation" : "Open navigation"}
           aria-expanded={mobileOpen}
           aria-controls="pj-main-navigation"
           onClick={() => {
@@ -684,9 +629,7 @@ export default function Navbar() {
         {/* MAIN NAVIGATION */}
         <nav
           id="pj-main-navigation"
-          className={`pj-navbar__nav ${
-            mobileOpen ? "is-mobile-open" : ""
-          }`}
+          className={`pj-navbar__nav ${mobileOpen ? "is-mobile-open" : ""}`}
           aria-label="Main navigation"
         >
           {navItems.map((item) => {
@@ -709,16 +652,10 @@ export default function Navbar() {
                   }`}
                   aria-expanded={Boolean(isMenuOpen)}
                   aria-controls={`pj-mega-menu-${item.menu}`}
-                  onMouseEnter={() =>
-                    openMenuOnHover(item.menu)
-                  }
+                  onMouseEnter={() => openMenuOnHover(item.menu)}
                   onMouseLeave={scheduleMenuClose}
-                  onFocus={() =>
-                    openMenuOnHover(item.menu)
-                  }
-                  onClick={() =>
-                    handleMenuClick(item.menu)
-                  }
+                  onFocus={() => openMenuOnHover(item.menu)}
+                  onClick={() => handleMenuClick(item.menu)}
                 >
                   <span>{item.label}</span>
 
@@ -793,10 +730,7 @@ export default function Navbar() {
             <ShoppingCart size={21} strokeWidth={1.8} />
 
             {cartCount > 0 && (
-              <span
-                className="pj-navbar__cart-count"
-                aria-live="polite"
-              >
+              <span className="pj-navbar__cart-count" aria-live="polite">
                 {cartCount > 99 ? "99+" : cartCount}
               </span>
             )}
@@ -806,26 +740,19 @@ export default function Navbar() {
 
       {/* SEARCH PANEL */}
       {searchOpen && (
-        <form
-          className="pj-navbar__search-panel"
-          onSubmit={handleSearch}
-        >
+        <form className="pj-navbar__search-panel" onSubmit={handleSearch}>
           <Search size={19} aria-hidden="true" />
 
           <input
             ref={searchInputRef}
             type="search"
             value={searchText}
-            onChange={(event) =>
-              setSearchText(event.target.value)
-            }
+            onChange={(event) => setSearchText(event.target.value)}
             placeholder="Search keychains, vases, gifts..."
             aria-label="Search products"
           />
 
-          <button type="submit">
-            Search
-          </button>
+          <button type="submit">Search</button>
 
           <button
             type="button"
@@ -865,6 +792,26 @@ export default function Navbar() {
             onMenuLeave={scheduleMenuClose}
           />
         </>
+      )}
+      {toast && (
+        <div className="pj-cart-toast" role="status" aria-live="polite">
+          <span className="pj-cart-toast__check">✓</span>
+
+          <span>{toast.message}</span>
+
+          <Link to="/cart" onClick={handleNavigate}>
+            View Cart
+          </Link>
+
+          <button
+            type="button"
+            className="pj-cart-toast__close"
+            aria-label="Dismiss notification"
+            onClick={dismissToast}
+          >
+            ×
+          </button>
+        </div>
       )}
     </header>
   );

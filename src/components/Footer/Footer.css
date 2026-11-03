@@ -1,3 +1,4 @@
+
 /* =========================================
    PROJENIUS 3D — FOOTER
 ========================================= */
@@ -8,18 +9,17 @@
   --footer-muted: #b8c6e1;
   --footer-teal: #00d3df;
   --footer-border: #1c2b49;
-  --footer-logo-bg: #15284a;
 
   position: relative;
   isolation: isolate;
   width: 100%;
   overflow: hidden;
-  background: var(--footer-bg);
   color: var(--footer-text);
+  background: var(--footer-bg);
   border-radius: 0 0 8px 8px;
 }
 
-/* Subtle top accent */
+/* Top accent line */
 .pj-footer::before {
   content: "";
   position: absolute;
@@ -36,6 +36,10 @@
   );
   opacity: 0.85;
 }
+
+/* =========================================
+   CONTAINER
+========================================= */
 
 .pj-footer__container {
   width: min(1190px, calc(100% - 64px));
@@ -64,81 +68,29 @@
 }
 
 /* =========================================
-   BRAND
+   ORIGINAL BRAND LOGO
 ========================================= */
 
 .pj-footer__brand {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  max-width: 100%;
   margin-bottom: 15px;
-  color: #ffffff;
-  font-size: 18px;
-  font-weight: 800;
-  letter-spacing: -0.4px;
   text-decoration: none;
 }
 
-.pj-footer__brand-name {
-  white-space: nowrap;
-}
-
-.pj-footer__brand-name strong {
-  color: var(--footer-teal);
-}
-
-/* Logo created with CSS — no icon library required */
-.pj-footer__logo {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 2px;
-  width: 42px;
-  height: 42px;
-  flex-shrink: 0;
-  padding: 11px 10px 12px;
-  border-radius: 13px;
-  background: var(--footer-logo-bg);
-  transition:
-    transform 220ms ease,
-    background-color 220ms ease;
-}
-
-.pj-footer__logo-dot {
-  position: absolute;
-  top: 10px;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 1px;
-  background: #ff5364;
-  transform: translateX(-50%);
-}
-
-.pj-footer__logo-line {
+.pj-footer__logo-image {
   display: block;
-  height: 2px;
-  border-radius: 2px;
-  background: var(--footer-teal);
+  width: 190px;
+  max-width: 100%;
+  height: 65px;
+  object-fit: contain;
+  object-position: left center;
+  transition: transform 220ms ease;
 }
 
-.pj-footer__logo-line--one {
-  width: 7px;
-}
-
-.pj-footer__logo-line--two {
-  width: 12px;
-}
-
-.pj-footer__logo-line--three {
-  width: 16px;
-}
-
-.pj-footer__brand:hover .pj-footer__logo {
+.pj-footer__brand:hover .pj-footer__logo-image {
   transform: translateY(-2px);
-  background: #1a355d;
 }
 
 /* =========================================
@@ -250,30 +202,32 @@
 }
 
 /* =========================================
-   BOTTOM BAR
+   FOOTER BOTTOM
 ========================================= */
 
 .pj-footer__bottom {
   display: flex;
-  min-height: 66px;
+  min-height: 82px;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 17px 0;
+  gap: 22px;
+  padding: 18px 0;
   border-top: 1px solid var(--footer-border);
 }
 
 .pj-footer__copyright {
+  flex-shrink: 0;
   margin: 0;
   color: var(--footer-muted);
   font-size: 12.5px;
   line-height: 1.7;
 }
 
+/* Legal links */
 .pj-footer__legal {
   display: flex;
   align-items: center;
-  justify-content: flex-end;
+  justify-content: center;
   flex-wrap: wrap;
   gap: 12px 21px;
 }
@@ -281,7 +235,6 @@
 .pj-footer__legal a {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
   color: var(--footer-text);
   font-size: 12.5px;
   line-height: 1.6;
@@ -293,17 +246,49 @@
   color: var(--footer-teal);
 }
 
-.pj-footer__legal .pj-footer__company-link {
-  color: var(--footer-teal);
-  font-weight: 700;
+/* =========================================
+   COMPANY WEBSITE BUTTON
+========================================= */
+
+.pj-footer__company-button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 43px;
+  padding: 11px 17px;
+
+  color: #061025;
+  background: var(--footer-teal);
+  border: 1px solid var(--footer-teal);
+  border-radius: 8px;
+
+  font-size: 12.5px;
+  font-weight: 750;
+  text-decoration: none;
+  white-space: nowrap;
+
+  box-shadow: 0 5px 18px rgb(0 211 223 / 15%);
+
+  transition:
+    transform 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    box-shadow 200ms ease;
 }
 
-.pj-footer__company-link span {
-  transition: transform 180ms ease;
+.pj-footer__company-button:hover {
+  color: #061025;
+  background: #ffffff;
+  border-color: #ffffff;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 22px rgb(0 211 223 / 22%);
 }
 
-.pj-footer__company-link:hover span {
-  transform: translate(2px, -2px);
+.pj-footer__company-button svg {
+  flex-shrink: 0;
 }
 
 /* =========================================
@@ -353,7 +338,7 @@
   .pj-footer__bottom {
     align-items: flex-start;
     flex-direction: column;
-    gap: 13px;
+    gap: 16px;
   }
 
   .pj-footer__legal {
@@ -385,8 +370,9 @@
     grid-column: 1 / -1;
   }
 
-  .pj-footer__brand {
-    font-size: 17px;
+  .pj-footer__logo-image {
+    width: 165px;
+    height: 58px;
   }
 
   .pj-footer__description {
@@ -408,7 +394,9 @@
   }
 
   .pj-footer__bottom {
-    padding: 18px 0 22px;
+    align-items: flex-start;
+    gap: 17px;
+    padding: 20px 0 24px;
   }
 
   .pj-footer__copyright {
@@ -422,6 +410,11 @@
 
   .pj-footer__legal a {
     font-size: 12px;
+  }
+
+  .pj-footer__company-button {
+    width: 100%;
+    min-height: 46px;
   }
 }
 
@@ -437,5 +430,59 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+
+/* =========================================
+   BRAND LOGO AND WEBSITE NAME
+========================================= */
+
+.pj-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  margin-bottom: 15px;
+  text-decoration: none;
+}
+
+.pj-footer__logo-image {
+  display: block;
+  width: 65px;
+  height: 65px;
+  flex-shrink: 0;
+  object-fit: contain;
+  object-position: center;
+}
+
+.pj-footer__brand-name {
+  color: #ffffff;
+  font-size: 23px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+  white-space: nowrap;
+}
+
+.pj-footer__brand-name strong {
+  color: var(--footer-teal);
+}
+
+.pj-footer__brand:hover .pj-footer__logo-image {
+  transform: translateY(-2px);
+}
+
+.pj-footer__brand-name,
+.pj-footer__logo-image {
+  transition: transform 220ms ease;
+}
+
+@media (max-width: 600px) {
+  .pj-footer__logo-image {
+    width: 58px;
+    height: 58px;
+  }
+
+  .pj-footer__brand-name {
+    font-size: 20px;
   }
 }
