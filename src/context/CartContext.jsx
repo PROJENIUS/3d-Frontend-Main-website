@@ -1,3 +1,15 @@
+/**
+ * FILE: CartContext.jsx
+ * PATH: ProJenius-3D-Website-Frontend/src/context/CartContext.jsx
+ * PROJECT: ProJenius 3D Printing
+ * PURPOSE: Shared shopping cart state and persistence.
+ * EXPORTS/DECLARATIONS: CartProvider
+ * IMPORTS: react
+ * HOOKS: useCart, useContext, useEffect, useMemo, useRef, useState
+ * API PATH LITERALS: No literal /api path detected; dynamic endpoint construction may still exist.
+ * NOTES: Generated documentation header proposal; verify before inserting. No application logic is changed.
+ */
+
 import {
   createContext,
   useContext,

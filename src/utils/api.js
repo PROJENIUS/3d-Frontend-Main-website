@@ -1,3 +1,15 @@
+/**
+ * FILE: api.js
+ * PATH: ProJenius-3D-Website-Frontend/src/utils/api.js
+ * PROJECT: ProJenius 3D Printing
+ * PURPOSE: API request utility.
+ * EXPORTS/DECLARATIONS: Review module exports; no named React component detected by static scan.
+ * IMPORTS: No static imports detected.
+ * HOOKS: None detected by static scan.
+ * API PATH LITERALS: No literal /api path detected; dynamic endpoint construction may still exist.
+ * NOTES: Generated documentation header proposal; verify before inserting. No application logic is changed.
+ */
+
 const configuredBase = import.meta.env.VITE_API_BASE_URL || import.meta.env.VITE_API_URL || '';
 const developmentFallback = import.meta.env.DEV ? 'http://localhost:5000/api' : '';
 

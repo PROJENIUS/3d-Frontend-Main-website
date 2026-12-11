@@ -1,3 +1,11 @@
+/*
+ * FILE: global.css
+ * PATH: ProJenius-3D-Website-Frontend/src/styles/global.css
+ * PROJECT: ProJenius 3D Printing
+ * PURPOSE: Styles and responsive presentation for the related UI module.
+ * RELATED MODULE: styles
+ * NOTES: Stylesheet; preserve selectors and cascade dependencies when editing.
+ */
 * {
   box-sizing: border-box;
 }

@@ -1,0 +1,220 @@
+/**
+ * FILE: polish.css
+ * PATH: ProJenius-3D-Website-Frontend/src/styles/polish.css
+ * PROJECT: ProJenius 3D Printing
+ * PURPOSE: One consistent visual system across the home page sections —
+ *          same section rhythm, heading type, badge style and a calmer, warmer
+ *          background sequence. Loaded last (see main.jsx) so it wins over the
+ *          per-section stylesheets without editing each of them.
+ */
+
+:root {
+  --pj-navy: #012a79;
+  --pj-ink: #0b1b3a;
+  --pj-teal: #0e7490;
+  --pj-cyan: #01c0d2;
+  --pj-coral: #ff6b4a;
+  --pj-white: #ffffff;
+  --pj-mist: #f5f8fc;      /* cool, calm band */
+  --pj-cream: #fff8f2;     /* warm, giftable band */
+  --pj-blush: #fff1ea;     /* personalised-gift band */
+  --pj-section-y: clamp(64px, 7.5vw, 104px);
+  --pj-heading: "Manrope", "DM Sans", "Segoe UI", sans-serif;
+}
+
+/* ---------- 1. Section rhythm: same breathing room everywhere ---------- */
+html body :is(
+  .home-who, .home-services, .home-product-categories,
+  .home-custom-printing, .home-photo-3d, .home-bulk-orders, .home-kids-creative-kits,
+  .home-featured-products, .home-reviews, .home-faq
+) {
+  min-height: 0;
+  padding-top: var(--pj-section-y);
+  padding-bottom: var(--pj-section-y);
+}
+/* this section's inner container already carries its own padding */
+html body .hpg-container { padding-block: calc(var(--pj-section-y) - 8px); }
+html body .home-contact-cta { padding: 12px 24px var(--pj-section-y); }
+/* line the dark call-to-action card up with the other section containers */
+html body .home-contact-cta__inner { max-width: 1220px; border-radius: 28px; }
+
+/* ---------- 2. Calmer background sequence (white / mist / warm) ---------- */
+html body .home-who                 { background: var(--pj-mist); }
+html body .home-services            { background: var(--pj-white); }
+html body .home-product-categories  { background: var(--pj-cream); }
+html body .home-personalized-gifts  { background: var(--pj-blush); }
+/* .home-custom-printing keeps its navy band — the one dark "moment" mid-page */
+html body .home-photo-3d            { background: var(--pj-white); }
+html body .home-bulk-orders         { background: var(--pj-mist); }
+html body .home-kids-creative-kits  { background: var(--pj-cream); }
+html body .home-featured-products   { background: var(--pj-white); }
+html body .home-reviews             { background: var(--pj-mist); }
+html body .home-faq                 { background: var(--pj-white); }
+html body .home-contact-cta         { background: var(--pj-white); }
+
+/* ---------- 3. One heading style for every section ---------- */
+html body :is(
+  #home-who-title, #home-services-title, #hpc-title, #hpg-title, #hcustom-title,
+  #home-photo-3d-title, #hbo-title, #hck-title, #hfp-title, #home-reviews-title,
+  #home-faq-title, #home-contact-cta-title
+) {
+  font-family: var(--pj-heading);
+  font-weight: 800;
+  font-size: clamp(30px, 3.3vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+html body :is(#home-who-title, #home-services-title, #hpc-title, #hpg-title,
+  #home-photo-3d-title, #hbo-title, #hck-title, #hfp-title, #home-reviews-title, #home-faq-title) {
+  color: var(--pj-ink);
+}
+/* accent word inside "Find the perfect 3D gift" */
+html body #hpc-title span { color: var(--pj-teal); }
+
+/* ---------- 4. Section badges — the outlined pill used on the ProJenius website ---------- */
+html body :is(
+  .home-who__eyebrow, .home-services__eyebrow, .hpc-eyebrow, .hpg-eyebrow, .hcustom-eyebrow,
+  .home-photo-3d__eyebrow, .hbo-eyebrow, .hck-eyebrow, .hfp-eyebrow, .home-reviews__eyebrow,
+  .home-faq__eyebrow, .home-contact-cta__eyebrow,
+  .about-hero__eyebrow, .our-journey__eyebrow, .pj-values__eyebrow, .contact-eyebrow, .eyebrow
+) {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  margin-bottom: 18px;
+  padding: 8px 18px;
+  border: 1.5px solid var(--pj-teal);
+  border-radius: 999px;
+  background: rgb(14 116 144 / 6%);
+  color: var(--pj-teal);
+  font-family: var(--pj-heading);
+  font-size: 12.5px;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+/* badges on the dark navy bands */
+html body :is(.hcustom-eyebrow, .home-contact-cta__eyebrow) {
+  border-color: rgb(1 192 210 / 70%);
+  background: rgb(1 192 210 / 10%);
+  color: #7fe6f2;
+}
+
+/* ---------- 5. Body copy: comfortable reading width and tone ---------- */
+html body :is(
+  .home-who__description, .home-services__intro, .hpg-description, .hcustom-description,
+  .home-photo-3d__description, .hbo-intro__description, .home-faq__description
+) {
+  max-width: 56ch;
+  line-height: 1.7;
+}
+
+/* ---------- 6. Cards: one corner radius and a soft, consistent lift ---------- */
+html body :is(.home-services__card, .hpc-card, .home-reviews__card, .home-photo-3d__step, .hbo-card) {
+  border-radius: 20px;
+}
+html body :is(.home-services__card, .hpc-card):hover {
+  box-shadow: 0 18px 40px rgb(11 27 58 / 9%);
+}
+
+/* ---------- 7. Reviews without motion: a tidy grid instead of a cut-off strip ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html body .home-reviews__track {
+    display: grid;
+    width: 100%;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 18px;
+  }
+  html body .home-reviews__group { display: contents; }
+  html body .home-reviews__group:not(:first-child) { display: none; }
+  html body .home-reviews__card { width: auto; }
+}
+
+/* ---------- 8. Small screens ---------- */
+@media (max-width: 720px) {
+  :root { --pj-section-y: 56px; }
+  html body :is(
+    .home-who__eyebrow, .home-services__eyebrow, .hpc-eyebrow, .hpg-eyebrow, .hcustom-eyebrow,
+    .home-photo-3d__eyebrow, .hbo-eyebrow, .hck-eyebrow, .hfp-eyebrow, .home-reviews__eyebrow,
+    .home-faq__eyebrow, .home-contact-cta__eyebrow
+  ) {
+    padding: 7px 14px;
+    font-size: 11.5px;
+  }
+}
+
+/* ---------- Inner pages: About, Personalized Gifts, Kids, FAQ, Contact ---------- */
+/* one heading voice everywhere (About used a heavy Segoe UI 900) */
+html body :is(.about-hero__title, .our-journey__title, .pj-values__title, .mission-vision__title) {
+  font-family: var(--pj-heading);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+html body :is(.about-hero__title, .our-journey__title, .pj-values__title) { color: var(--pj-ink); }
+html body .mission-vision__title { color: #ffffff; }
+html body .about-hero__title { font-size: clamp(34px, 3.6vw, 50px); line-height: 1.08; }
+html body :is(.our-journey__title, .pj-values__title) { font-size: clamp(30px, 3.3vw, 44px); line-height: 1.12; }
+
+/* page heroes on Personalized Gifts / Kids / FAQ: soft warm band, clear hierarchy */
+html body .pj-page-hero,
+html body .section.container:has(> .eyebrow:first-child) {
+  position: relative;
+  padding-top: clamp(56px, 7vw, 96px);
+}
+html body .pj-page-hero h1,
+html body .section.container > .eyebrow + h1 {
+  max-width: 900px;
+  margin: 0 0 18px;
+  font: 800 clamp(36px, 4.6vw, 60px)/1.06 var(--pj-heading);
+  letter-spacing: -0.035em;
+  color: var(--pj-ink);
+}
+html body .service-page-hero.pj-page-hero {
+  margin-top: 28px;
+  padding: clamp(48px, 6vw, 80px) clamp(24px, 5vw, 64px);
+  border-radius: 28px;
+  background:
+    radial-gradient(circle at 92% 12%, rgb(255 107 74 / 16%), transparent 42%),
+    radial-gradient(circle at 8% 100%, rgb(1 192 210 / 14%), transparent 46%),
+    #fff7f1;
+}
+html body .pj-page-hero .lede { max-width: 640px; font-size: 18px; }
+
+/* "Make it personal" band */
+html body .gift-band { background: #fff5f3; }
+html body .name-form-header h2 {
+  font: 800 clamp(30px, 3.3vw, 44px)/1.12 var(--pj-heading);
+  letter-spacing: -0.03em;
+  color: var(--pj-ink);
+}
+
+/* Kids page */
+html body .pj-safety-note {
+  display: inline-block;
+  max-width: 640px;
+  margin: 4px 0 32px;
+  padding: 12px 16px;
+  border-left: 4px solid #f5b400;
+  border-radius: 10px;
+  background: #fff8e1;
+  color: #5c4a00;
+  font-size: 14.5px;
+  line-height: 1.55;
+}
+html body .pj-empty-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  max-width: 820px;
+  padding: 24px 28px;
+  border: 1.5px dashed rgb(14 116 144 / 35%);
+  border-radius: 20px;
+  background: #f4fbfc;
+}
+html body .pj-empty-note p { margin: 0; color: var(--pj-ink); font-weight: 600; }
+html body .pj-empty-note .button { margin: 0; }
+html body .pj-kids-page .product-grid { margin-top: 8px; }

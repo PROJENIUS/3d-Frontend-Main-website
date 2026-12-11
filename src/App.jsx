@@ -1,20 +1,33 @@
+/**
+ * FILE: App.jsx
+ * PATH: ProJenius-3D-Website-Frontend/src/App.jsx
+ * PROJECT: ProJenius 3D Printing
+ * PURPOSE: Application route composition and access gates.
+ * EXPORTS/DECLARATIONS: App
+ * IMPORTS: react-router-dom, ./layouts/WebsiteLayout.jsx, ./pages/Home/HomePage.jsx, ./pages/Shop/ShopPage.jsx, ./pages/Contact/ContactPage.jsx, ./pages/CustomPrinting/CustomPrintingPage.jsx, ./pages/DesignServices/DesignServicesPage.jsx, ./pages/BulkOrders/BulkOrdersPage.jsx, ./pages/PhotoTo3D/PhotoTo3DPage.jsx, ./pages/About/AboutPage.jsx, ./pages/Cart/CartPage.jsx, ./pages/Checkout/CheckoutPage.jsx, ./pages/ProductDetails/ProductDetailsPage.jsx, ./pages/PersonalizedGifts/PersonalizedGiftsPage.jsx, ./pages/KidsCreativeKits/KidsCreativeKitsPage.jsx, ./pages/FAQ/FAQPage.jsx
+ * HOOKS: None detected by static scan.
+ * API PATH LITERALS: No literal /api path detected; dynamic endpoint construction may still exist.
+ * NOTES: Generated documentation header proposal; verify before inserting. No application logic is changed.
+ */
+
 import { Routes, Route, Navigate } from "react-router-dom";
 
 import WebsiteLayout from "./layouts/WebsiteLayout.jsx";
 
-import HomePage from "./pages/HomePage.jsx";
-import ShopPage from "./pages/ShopPage.jsx";
-import ContactPage from "./pages/ContactPage.jsx";
-import CustomPrintingPage from "./pages/CustomPrintingPage.jsx";
-import DesignServicesPage from "./pages/DesignServicesPage.jsx";
-import BulkOrdersPage from "./pages/BulkOrdersPage.jsx";
-import PhotoTo3DPage from "./pages/PhotoTo3DPage.jsx";
-import AboutPage from "./pages/AboutPage.jsx";
-import CartPage from "./pages/CartPage.jsx";
-import CheckoutPage from "./pages/CheckoutPage.jsx";
-import ProductDetailsPage from "./pages/ProductDetailsPage.jsx";
-import { PersonalizedGiftsPage, KidsCreativeKitsPage } from "./pages/ServicePages.jsx";
-import { FAQPage } from "./pages/InfoPages.jsx";
+import HomePage from "./pages/Home/HomePage.jsx";
+import ShopPage from "./pages/Shop/ShopPage.jsx";
+import ContactPage from "./pages/Contact/ContactPage.jsx";
+import CustomPrintingPage from "./pages/CustomPrinting/CustomPrintingPage.jsx";
+import DesignServicesPage from "./pages/DesignServices/DesignServicesPage.jsx";
+import BulkOrdersPage from "./pages/BulkOrders/BulkOrdersPage.jsx";
+import PhotoTo3DPage from "./pages/PhotoTo3D/PhotoTo3DPage.jsx";
+import AboutPage from "./pages/About/AboutPage.jsx";
+import CartPage from "./pages/Cart/CartPage.jsx";
+import CheckoutPage from "./pages/Checkout/CheckoutPage.jsx";
+import ProductDetailsPage from "./pages/ProductDetails/ProductDetailsPage.jsx";
+import PersonalizedGiftsPage from "./pages/PersonalizedGifts/PersonalizedGiftsPage.jsx";
+import KidsCreativeKitsPage from "./pages/KidsCreativeKits/KidsCreativeKitsPage.jsx";
+import FAQPage from "./pages/FAQ/FAQPage.jsx";
 
 export default function App() {
   return (

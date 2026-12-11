@@ -1,1 +1,10 @@
-.page-motion{min-height:50vh}.form-grid{min-width:0}.inquiry-form textarea{resize:vertical}.page-motion>section:first-child{isolation:isolate}::selection{background:#cceff2;color:var(--ink)}:focus-visible{outline:3px solid #12b5cb99;outline-offset:3px}
+/*
+ * FILE: utilities.css
+ * PATH: ProJenius-3D-Website-Frontend/src/styles/utilities.css
+ * PROJECT: ProJenius 3D Printing
+ * PURPOSE: Styles and responsive presentation for the related UI module.
+ * RELATED MODULE: styles
+ * NOTES: Stylesheet; preserve selectors and cascade dependencies when editing.
+ */
+
+ .page-motion{min-height:50vh}.form-grid{min-width:0}.inquiry-form textarea{resize:vertical}.page-motion>section:first-child{isolation:isolate}::selection{background:#cceff2;color:var(--ink)}:focus-visible{outline:3px solid #12b5cb99;outline-offset:3px}
