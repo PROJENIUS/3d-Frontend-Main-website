@@ -13,8 +13,8 @@
 ========================================== */
 
 .home-product-categories {
-  --hpc-navy: #0b1b3a;
-  --hpc-teal: #07899a;
+  --hpc-navy: #172554;
+  --hpc-teal: #1f3982;
   --hpc-text: #344969;
   --hpc-muted: #61728d;
   --hpc-border: #dce5f1;
@@ -161,7 +161,7 @@
 .hpc-card:hover {
   z-index: 1;
   transform: translateY(-8px) scale(1.015);
-  border-color: #b6dce4;
+  border-color: #b6c2e4;
   box-shadow:
     0 18px 38px rgb(11 27 58 / 10%),
     0 4px 10px rgb(11 27 58 / 3%);
@@ -170,7 +170,7 @@
 .hpc-card:focus-visible,
 .hpc-view-all:focus-visible,
 .hpc-bottom-note a:focus-visible {
-  outline: 3px solid #14b8c5;
+  outline: 3px solid #294db0;
   outline-offset: 4px;
 }
 
@@ -184,7 +184,7 @@
 }
 
 .hpc-art {
-  --art-background: #e0f7fa;
+  --art-background: #e2e8f8;
   --art-line: rgb(7 137 154 / 8%);
 
   position: relative;
@@ -264,7 +264,7 @@
 /* 1. Keychain */
 
 .hpc-art--keychain {
-  --art-background: #e0f8fa;
+  --art-background: #e2e8f8;
   --art-line: rgb(7 137 154 / 10%);
 }
 
@@ -300,8 +300,8 @@
   height: 48%;
   place-items: center;
   border-radius: 25px;
-  background: #12b4c5;
-  box-shadow: 5px 5px 0 #078c9c;
+  background: #294cae;
+  box-shadow: 5px 5px 0 #1f3a84;
   color: white;
   font-size: clamp(13px, 1.15vw, 17px);
   font-weight: 800;
@@ -322,7 +322,7 @@
 /* 2. Vase */
 
 .hpc-art--vase {
-  --art-background: #fff0ec;
+  --art-background: #fff8ec;
   --art-line: rgb(255 104 76 / 10%);
 }
 
@@ -330,9 +330,9 @@
   position: relative;
   width: 45%;
   height: 62%;
-  border: 3px solid #e64d34;
+  border: 3px solid #e6a534;
   border-radius: 12% 12% 46% 46% / 8% 8% 40% 40%;
-  background: linear-gradient(100deg, #ff795f 0%, #ff6549 65%, #e94c32 66%);
+  background: linear-gradient(100deg, #ffc45f 0%, #ffbc49 65%, #e9a632 66%);
   box-shadow: inset 7px 0 0 rgb(255 255 255 / 12%);
   animation: hpc-float 4.5s ease-in-out infinite;
   transition: transform 400ms cubic-bezier(0.2, 0.75, 0.25, 1);
@@ -737,7 +737,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #15b8a6;
+  background: #2749a6;
   box-shadow: 0 0 0 5px rgb(21 184 166 / 12%);
 }
 

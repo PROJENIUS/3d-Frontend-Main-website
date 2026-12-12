@@ -1,0 +1,10 @@
+/* FILE: WhyProJenius.css — "WHY PROJENIUS" section */
+.why-projenius { padding: clamp(56px, 7vw, 96px) 0; background: #fffaf0; scroll-margin-top: 90px; }
+.why-projenius__inner { width: min(1220px, calc(100% - 40px)); margin: 0 auto; }
+.why-projenius h2 { margin: 0 0 32px; font: 800 clamp(30px, 3.3vw, 44px)/1.12 var(--pj-heading, Manrope, sans-serif); letter-spacing: -0.03em; color: #172554; }
+.why-projenius ul { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 20px; margin: 0; padding: 0; list-style: none; }
+.why-projenius li { padding: 26px 24px; border: 1px solid #fde7b0; border-top: 4px solid #f59e0b; border-radius: 20px; background: #fff; }
+.why-projenius strong { display: block; margin-bottom: 8px; color: #172554; font: 800 18px/1.3 var(--pj-heading, Manrope, sans-serif); }
+.why-projenius p { margin: 0; color: #475569; font-size: 15px; line-height: 1.6; }
+@media (max-width: 980px) { .why-projenius ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .why-projenius ul { grid-template-columns: 1fr; } }

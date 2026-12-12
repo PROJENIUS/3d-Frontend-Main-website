@@ -16,7 +16,7 @@ import ProductCard from "../../components/Common/ProductCard/ProductCard.jsx";
 import Reveal from "../../components/Common/Reveal/Reveal.jsx";
 
 import useDocumentTitle from "../../hooks/useDocumentTitle.js";
-import { apiRequest, normalizeProduct } from "../../utils/api.js";
+import { apiRequest, categoryKey, normalizeProduct } from "../../utils/api.js";
 import "./ShopPage.css";
 
 const PRICE_FILTERS = [
@@ -105,9 +105,10 @@ export default function ShopPage() {
 
   const list = useMemo(() => {
     const query = search.trim().toLowerCase();
+    const wantedCategory = categoryKey(category);
     const filtered = products.filter((product) => {
       const matchesCategory =
-        category === "All" || product.category === category;
+        category === "All" || categoryKey(product.category) === wantedCategory;
       const matchesSearch =
         !query ||
         `${product.name} ${product.category} ${product.description}`
@@ -128,7 +129,7 @@ export default function ShopPage() {
     if (sort === "name")
       return [...filtered].sort((a, b) => a.name.localeCompare(b.name));
     return filtered;
-  }, [category, search, priceRange, availability, sort]);
+  }, [products, category, search, priceRange, availability, sort]);
 
   const updateParam = (key, value) => {
     setParams((current) => {
@@ -268,7 +269,7 @@ export default function ShopPage() {
               <button
                 type="button"
                 key={item.value}
-                className={`shop-category-pill${category === item.value ? " is-active" : ""}`}
+                className={`shop-category-pill${categoryKey(category) === categoryKey(item.value) ? " is-active" : ""}`}
                 onClick={() => updateParam("category", item.value)}
               >
                 {item.label}

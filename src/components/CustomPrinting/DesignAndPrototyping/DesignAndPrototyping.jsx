@@ -597,7 +597,7 @@ function PreviewPanel() {
 
           ry="11"
 
-          fill="#0b1b3a"
+          fill="#172554"
 
           opacity=".08"
 
@@ -609,7 +609,7 @@ function PreviewPanel() {
 
           d="M140 32 235 86 140 140 45 86Z"
 
-          fill="#70d0dc"
+          fill="#708ddc"
 
         />
 
@@ -619,7 +619,7 @@ function PreviewPanel() {
 
           d="M45 86 140 140 140 236 45 181Z"
 
-          fill="#12b5c6"
+          fill="#294daf"
 
         />
 
@@ -629,7 +629,7 @@ function PreviewPanel() {
 
           d="M140 140 235 86 235 181 140 236Z"
 
-          fill="#0d899b"
+          fill="#203c88"
 
         />
 

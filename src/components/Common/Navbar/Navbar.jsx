@@ -24,57 +24,33 @@ import {
 import "./Navbar.css";
 import logo from "../../../assets/Common/Logo/logo.png";
 import { useCart } from "../../../context/CartContext.jsx";
+import { whatsappLink } from "../../../utils/siteInfo.js";
 
 // ============================================
 // MEGA MENU DATA
 // ============================================
 
+const cat = (name) => `/shop?category=${encodeURIComponent(name)}`;
+
 const menuData = {
   shop: {
     label: "SHOP BY CATEGORY",
     links: [
-      {
-        title: "All Products",
-        description: "Browse the full catalogue",
-        path: "/shop",
-      },
-      {
-        title: "Keychains",
-        description: "Names, initials and icons",
-        path: "/shop?category=Keychains",
-      },
-      {
-        title: "Home Decor",
-        description: "Vases, lamps and planters",
-        path: "/shop?category=Home%20Decor",
-      },
-      {
-        title: "Toys & Creative Kits",
-        description: "Play, build and paint",
-        path: "/shop?category=Toys%20%26%20Creative%20Kits",
-      },
-      {
-        title: "Gifts",
-        description: "Thoughtful gifts for every occasion",
-        path: "/shop?category=Gifts",
-      },
-      {
-        title: "Functional 3D Prints",
-        description: "Stands and organisers",
-        path: "/shop?category=Functional%203D%20Prints",
-      },
-      {
-        title: "Explore All Categories",
-        description: "Discover every collection",
-        path: "/shop",
-        featured: true,
-      },
+      { title: "Shop All", description: "Every ready-made and customisable product", path: "/shop" },
+      { title: "Personalized Gifts", description: "Names, photos and keepsakes", path: "/personalized-gifts" },
+      { title: "Photo-to-3D Figurines", description: "Your photo as a figurine", path: "/photo-to-3d" },
+      { title: "Home & Lifestyle", description: "Decor, lamps, stands and organisers", path: cat("Home & Lifestyle") },
+      { title: "Kids & STEM Learning", description: "Toys, kits and learning models", path: "/kids-creative-kits" },
+      { title: "Tamil & Traditional", description: "Tamil decor, temple and festival pieces", path: cat("Tamil & Traditional") },
+      { title: "Kitchen & Baking", description: "Cake toppers and cookie cutters", path: cat("Kitchen & Baking") },
+      { title: "Corporate & Events", description: "Awards, mementos and logo gifts", path: cat("Corporate & Events") },
+      { title: "Fashion & Accessories", description: "Ring holders and jhumka stands", path: cat("Fashion & Accessories") },
+      { title: "Games & Puzzles", description: "Brain teasers and board games", path: cat("Games & Puzzles") },
     ],
     promo: {
       eyebrow: "MADE PERSONAL",
       title: "Gifts with their name on it",
-      description:
-        "Personalise keychains, lamps and name plates with a design that feels uniquely yours.",
+      description: "Personalise keychains, lamps and name plates with a design that feels uniquely yours.",
       action: "Personalise now",
       path: "/personalized-gifts",
       decoration: "3D",
@@ -84,89 +60,61 @@ const menuData = {
   custom: {
     label: "CUSTOM PRINTING",
     links: [
-      {
-        title: "Print My 3D File",
-        description: "We print the model you already have",
-        path: "/custom-printing",
-      },
-      {
-        title: "3D Design & Prototyping",
-        description: "No file? We can help design it",
-        path: "/custom-printing?service=design",
-      },
-      {
-        title: "Request a Custom Quote",
-        description: "Tell us what you need",
-        path: "/custom-printing",
-        featured: true,
-      },
+      { title: "Upload a 3D File", description: "We print the STL, OBJ or 3MF you have", path: "/custom-printing" },
+      { title: "Custom Prototypes", description: "No file? We design and prototype it", path: "/custom-printing?service=design" },
+      { title: "Request a Quote", description: "Tell us what you need made", path: "/custom-printing", featured: true },
     ],
     promo: {
       eyebrow: "YOUR IDEA, OUR EXPERTISE",
       title: "Let's bring your design to life",
-      description:
-        "Share your requirements and let our team review your model and printing needs.",
+      description: "Share your file or idea and our team will review it and send a clear quote.",
       action: "Upload a file",
       path: "/custom-printing",
       decoration: "3D",
     },
   },
 
-  gifts: {
-    label: "PERSONALIZED GIFTS",
+  work: {
+    label: "OUR WORK",
     links: [
-      {
-        title: "Name & Text Gifts",
-        description: "Names, dates and personal messages",
-        path: "/shop?category=Gifts",
-      },
-      {
-        title: "Photo-to-3D Figurines",
-        description: "Turn a photo into a special keepsake",
-        path: "/photo-to-3d",
-      },
-      {
-        title: "Personalized Keychains",
-        description: "Small, light and meaningful",
-        path: "/shop?category=Keychains",
-      },
-      {
-        title: "Personalized Home Decor",
-        description: "Name plates, lamps and coasters",
-        path: "/shop?category=Home%20Decor",
-      },
-      {
-        title: "Create a Custom Gift",
-        description: "Describe your idea and we will help",
-        path: "/personalized-gifts",
-        featured: true,
-      },
+      { title: "Product Gallery", description: "Pieces made in our studio", path: "/our-work" },
+      { title: "Personalized Creations", description: "Names, photos and figurines", path: "/our-work?type=personalized" },
+      { title: "STEM & Educational Work", description: "Models and kits for learning", path: "/our-work?type=stem" },
+      { title: "Corporate & Event Projects", description: "Awards, mementos and bulk orders", path: "/our-work?type=corporate" },
     ],
-    promo: {
-      eyebrow: "A GIFT TO REMEMBER",
-      title: "Turn memories into 3D keepsakes",
-      description:
-        "Create a personalised figurine or gift with a design made especially for someone.",
-      action: "Explore photo-to-3D",
-      path: "/photo-to-3d",
-      decoration: "♡",
-    },
+  },
+
+  about: {
+    label: "ABOUT",
+    links: [
+      { title: "About ProJenius", description: "Who we are and what we make", path: "/about" },
+      { title: "How It Works", description: "From order to your door", path: "/how-it-works" },
+      { title: "Why Choose Us", description: "What you can expect from us", path: "/how-it-works#why-projenius" },
+      { title: "FAQs", description: "Quick answers before you order", path: "/faq" },
+    ],
+  },
+
+  contact: {
+    label: "CONTACT",
+    links: [
+      { title: "Contact Details", description: "Phone, email and studio address", path: "/contact" },
+      { title: "WhatsApp Enquiry", description: "Chat with the studio", href: whatsappLink() },
+      { title: "Bulk / Project Enquiry", description: "Events, corporate and large orders", path: "/bulk-orders", featured: true },
+    ],
   },
 };
 
 // ============================================
-// NAVIGATION ITEMS
+// NAVIGATION ITEMS (six, as in the site brief)
 // ============================================
 
 const navItems = [
   { label: "Home", path: "/" },
-  { label: "About Us", path: "/about" },
-  { label: "Shop", path: "/shop", menu: "shop" },
-  { label: "Custom Printing", path: "/custom-printing", menu: "custom" },
-  { label: "Personalized Gifts", path: "/personalized-gifts", menu: "gifts" },
-  { label: "Bulk Orders", path: "/bulk-orders" },
-  { label: "Photo-to-3D", path: "/photo-to-3d" },
-  { label: "Contact", path: "/contact" },
+  { label: "Shop", path: "/shop", menu: "shop", match: ["/shop", "/product", "/personalized-gifts", "/photo-to-3d", "/kids-creative-kits", "/cart", "/checkout"] },
+  { label: "Custom Printing", path: "/custom-printing", menu: "custom", match: ["/custom-printing", "/design-services"] },
+  { label: "Our Work", path: "/our-work", menu: "work", match: ["/our-work"] },
+  { label: "About", path: "/about", menu: "about", match: ["/about", "/how-it-works", "/faq"] },
+  { label: "Contact", path: "/contact", menu: "contact", match: ["/contact", "/bulk-orders"] },
 ];
 
 // ============================================
@@ -339,10 +287,15 @@ function MegaMenu({ data, onClose, onNavigate, onMenuEnter, onMenuLeave, id }) {
           </div>
 
           <div className="pj-mega-menu__links">
-            {data.links.map((item) => (
-              <Link
-                key={`${item.title}-${item.path}`}
-                to={item.path}
+            {data.links.map((item) => {
+              const LinkTag = item.href ? "a" : Link;
+              const linkProps = item.href
+                ? { href: item.href, target: "_blank", rel: "noopener noreferrer" }
+                : { to: item.path };
+              return (
+              <LinkTag
+                key={`${item.title}-${item.path || item.href}`}
+                {...linkProps}
                 className={`pj-mega-menu__item ${
                   item.featured ? "is-featured" : ""
                 }`}
@@ -361,8 +314,9 @@ function MegaMenu({ data, onClose, onNavigate, onMenuEnter, onMenuLeave, id }) {
                   size={17}
                   aria-hidden="true"
                 />
-              </Link>
-            ))}
+              </LinkTag>
+              );
+            })}
           </div>
         </div>
 
@@ -650,8 +604,11 @@ export default function Navbar() {
             const isRouteActive =
               item.path === "/"
                 ? location.pathname === "/"
-                : location.pathname === item.path ||
-                  location.pathname.startsWith(`${item.path}/`);
+                : (item.match || [item.path]).some(
+                    (path) =>
+                      location.pathname === path ||
+                      location.pathname.startsWith(`${path}/`),
+                  );
 
             // Dropdown menu triggers.
             if (item.menu) {
@@ -660,8 +617,9 @@ export default function Navbar() {
                   key={item.label}
                   type="button"
                   className={`pj-navbar__link pj-navbar__menu-trigger ${
-                    isMenuOpen ? "is-active" : ""
+                    isMenuOpen || isRouteActive ? "is-active" : ""
                   }`}
+                  aria-current={isRouteActive ? "page" : undefined}
                   aria-expanded={Boolean(isMenuOpen)}
                   aria-controls={`pj-mega-menu-${item.menu}`}
                   onMouseEnter={() => openMenuOnHover(item.menu)}

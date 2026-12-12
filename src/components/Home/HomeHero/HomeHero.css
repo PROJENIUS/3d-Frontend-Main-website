@@ -13,8 +13,8 @@
 
 .home-hero {
   --hero-navy: #0c1b3b;
-  --hero-teal: #087f91;
-  --hero-coral: #ff684e;
+  --hero-teal: #1d367c;
+  --hero-coral: #ffbe4e;
   --hero-text: #29456c;
   --hero-muted: #536d92;
   --hero-border: #dce5f2;
@@ -167,8 +167,8 @@
 
 .home-hero__quick-card {
   --card-bg: #fff;
-  --card-accent: #087f91;
-  --card-icon-bg: #e2f8fa;
+  --card-accent: #1d367c;
+  --card-icon-bg: #e3e9f9;
 
   position: relative;
   display: flex;
@@ -192,8 +192,8 @@
 }
 
 .home-hero__quick-card--coral {
-  --card-accent: #ff684e;
-  --card-icon-bg: #fff0eb;
+  --card-accent: #ffbe4e;
+  --card-icon-bg: #fff8eb;
 }
 
 .home-hero__quick-card--purple {
@@ -202,8 +202,8 @@
 }
 
 .home-hero__quick-card--cyan {
-  --card-accent: #079bad;
-  --card-icon-bg: #e1f8fa;
+  --card-accent: #224092;
+  --card-icon-bg: #e3e8f8;
 }
 
 .home-hero__quick-card--yellow {
@@ -366,7 +366,7 @@
 }
 
 .home-hero__button--primary:hover {
-  background: #ff7962;
+  background: #ffc562;
   box-shadow: 0 8px 22px rgb(255 104 78 / 20%);
 }
 
@@ -387,7 +387,7 @@
 
 .home-hero__button--secondary:hover {
   border-color: var(--hero-teal);
-  background: #f4fcfd;
+  background: #f4f7fd;
 }
 
 /* ==========================================
@@ -414,7 +414,7 @@
   inset: 0 5% 4% 7%;
   overflow: hidden;
   border-radius: 34px;
-  background-color: #fff0eb;
+  background-color: #fff8eb;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -497,7 +497,7 @@
   place-items: center;
   overflow: hidden;
   border-radius: 13px;
-  background-color: #e2f7f9;
+  background-color: #e3e8f8;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -528,8 +528,8 @@
   margin-top: 12px;
   padding: 15px 10px;
   border-radius: 20px;
-  background: #11b4c7;
-  box-shadow: 5px 5px 0 #07899a;
+  background: #294daf;
+  box-shadow: 5px 5px 0 #1f3982;
   color: #fff;
   font-size: 16px;
   font-weight: 800;
@@ -638,7 +638,7 @@
   z-index: -1;
   width: 12px;
   height: 12px;
-  border: 2px solid #ffab92;
+  border: 2px solid #ffd792;
   border-radius: 4px;
   transform: rotate(45deg);
   animation: homeHeroSpark 4s ease-in-out infinite;
@@ -654,7 +654,7 @@
   left: 4%;
   width: 9px;
   height: 9px;
-  border-color: #11b4c7;
+  border-color: #294daf;
   animation-delay: 1.5s;
 }
 

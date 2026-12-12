@@ -15,7 +15,7 @@
   --footer-bg: #061025;
   --footer-text: #e2eaff;
   --footer-muted: #b8c6e1;
-  --footer-teal: #00d3df;
+  --footer-teal: #2a4fb5;
   --footer-border: #1c2b49;
 
   position: relative;
@@ -37,9 +37,9 @@
   background: linear-gradient(
     90deg,
     transparent 0%,
-    #ff5364 12%,
+    #ffc053 12%,
     var(--footer-teal) 50%,
-    #ff5364 88%,
+    #ffc053 88%,
     transparent 100%
   );
   opacity: 0.85;

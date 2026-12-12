@@ -10,7 +10,7 @@
   min-height: 68vh;
   background: #f5f8fc;
   padding: 38px 24px 76px;
-  color: #0b1b3a;
+  color: #172554;
 }
 .cart-page-inner {
   width: min(1172px, 100%);
@@ -25,7 +25,7 @@
 }
 .cart-page-heading h1 {
   margin: 0;
-  color: #0b1b3a;
+  color: #172554;
   font-size: clamp(2rem, 3.2vw, 2.45rem);
   line-height: 1.12;
   letter-spacing: -0.045em;
@@ -37,7 +37,7 @@
   font-size: 15px;
 }
 .cart-continue-link {
-  color: #008f9e;
+  color: #1e3880;
   text-decoration: none;
   font-weight: 650;
   margin-bottom: 3px;
@@ -46,7 +46,7 @@
     transform 0.2s;
 }
 .cart-continue-link:hover {
-  color: #006c79;
+  color: #172b62;
   transform: translateX(-3px);
 }
 .cart-content-grid {
@@ -60,8 +60,8 @@
 }
 .delivery-progress-card {
   padding: 18px 20px 16px;
-  border: 1px solid #a8eaf2;
-  background: #e2f8fb;
+  border: 1px solid #aebfec;
+  background: #e4eaf9;
   border-radius: 19px;
   margin-bottom: 14px;
 }
@@ -83,7 +83,7 @@
 .delivery-progress-track span {
   display: block;
   height: 100%;
-  background: #13b6c8;
+  background: #2a4eb1;
   border-radius: 100px;
   transition: width 0.35s ease;
 }
@@ -128,10 +128,10 @@
   transform: translateY(-3px) rotate(-3deg);
 }
 .cart-art-key {
-  background: repeating-linear-gradient(0deg, #e3f7f9 0 7px, #d3f0f2 7px 8px);
+  background: repeating-linear-gradient(0deg, #e3e9f9 0 7px, #d3dbf2 7px 8px);
 }
 .cart-art-vase {
-  background: repeating-linear-gradient(0deg, #ffebe5 0 7px, #ffddd4 7px 8px);
+  background: repeating-linear-gradient(0deg, #fff5e5 0 7px, #ffefd4 7px 8px);
 }
 .cart-art-lamp {
   background: repeating-linear-gradient(0deg, #efebff 0 7px, #e3ddff 7px 8px);
@@ -147,14 +147,14 @@
 }
 .cart-item-name {
   display: inline-block;
-  color: #0b1b3a;
+  color: #172554;
   text-decoration: none;
   font-weight: 750;
   font-size: 16px;
   margin-bottom: 14px;
 }
 .cart-item-name:hover {
-  color: #008f9e;
+  color: #1e3880;
 }
 .cart-personalization {
   margin: -8px 0 12px;
@@ -184,13 +184,13 @@
   width: 30px;
   border: 0;
   background: transparent;
-  color: #0b1b3a;
+  color: #172554;
   font-size: 19px;
   cursor: pointer;
   transition: background 0.18s;
 }
 .cart-quantity-control button:hover {
-  background: #edf6fa;
+  background: #edf0fa;
 }
 .cart-quantity-control span {
   min-width: 23px;
@@ -207,12 +207,12 @@
   cursor: pointer;
 }
 .cart-remove-button:hover {
-  color: #d84b36;
+  color: #d89d36;
   text-decoration: underline;
 }
 .cart-item-price {
   font-size: 19px;
-  color: #0b1b3a;
+  color: #172554;
   white-space: nowrap;
   align-self: center;
 }
@@ -229,7 +229,7 @@
   margin: 0 0 20px;
   font-size: 21px;
   letter-spacing: -0.025em;
-  color: #0b1b3a;
+  color: #172554;
 }
 .cart-summary-row {
   display: flex;
@@ -241,7 +241,7 @@
   font-size: 14px;
 }
 .cart-summary-row strong {
-  color: #0b1b3a;
+  color: #172554;
   font-weight: 700;
 }
 .cart-coupon-form {
@@ -258,14 +258,14 @@
   border-radius: 12px;
   padding: 0 14px;
   font: inherit;
-  color: #0b1b3a;
+  color: #172554;
   outline: none;
   transition:
     border-color 0.2s,
     box-shadow 0.2s;
 }
 .cart-coupon-form input:focus {
-  border-color: #0aaebe;
+  border-color: #2647a2;
   box-shadow: 0 0 0 3px #0aaebe20;
 }
 .cart-coupon-form button {
@@ -275,15 +275,15 @@
   padding: 0 18px;
   font: inherit;
   font-weight: 700;
-  color: #0b1b3a;
+  color: #172554;
   cursor: pointer;
   transition:
     background 0.2s,
     border-color 0.2s;
 }
 .cart-coupon-form button:hover {
-  background: #f0fbfc;
-  border-color: #0aaebe;
+  background: #f0f3fc;
+  border-color: #2647a2;
 }
 .cart-coupon-message {
   margin: -6px 0 13px;
@@ -299,7 +299,7 @@
   border-top: 1px solid #e0e7f1;
   padding-top: 18px;
   margin-top: 17px;
-  color: #0b1b3a;
+  color: #172554;
   font-size: 14px;
   font-weight: 700;
 }
@@ -314,7 +314,7 @@
   min-height: 52px;
   border: 0;
   border-radius: 100px;
-  background: #ff684d;
+  background: #ffbe4d;
   color: #081a38;
   text-decoration: none;
   font: inherit;
@@ -328,7 +328,7 @@
     box-shadow 0.2s;
 }
 .cart-primary-button:hover {
-  background: #ff583c;
+  background: #ffb83c;
   box-shadow: 0 8px 18px #ff684d35;
   transform: translateY(-2px);
 }

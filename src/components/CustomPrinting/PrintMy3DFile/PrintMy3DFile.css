@@ -12,11 +12,11 @@
 ========================================= */
 
 .pmf-section {
-  --pmf-navy: #0b1b3a;
+  --pmf-navy: #172554;
   --pmf-navy-light: #172d53;
-  --pmf-teal: #008fa0;
-  --pmf-coral: #ff694c;
-  --pmf-text: #0b1b3a;
+  --pmf-teal: #1e3982;
+  --pmf-coral: #ffbd4c;
+  --pmf-text: #172554;
   --pmf-muted: #596f95;
   --pmf-border: #dce4f0;
   --pmf-background: #f5f8fc;
@@ -256,7 +256,7 @@
 .pmf-field input:focus,
 .pmf-field select:focus,
 .pmf-field textarea:focus {
-  border-color: #00c8d0;
+  border-color: #284aa8;
   box-shadow: 0 0 0 3px rgba(0, 200, 208, 0.17);
 }
 
@@ -328,12 +328,12 @@
 
 .pmf-upload-zone--dragging {
   border-color: var(--pmf-teal);
-  background-color: #e9fbfd;
+  background-color: #ecf0fa;
   box-shadow: inset 0 0 0 2px rgba(0, 143, 160, 0.1);
 }
 
 .pmf-upload-zone--error {
-  border-color: #d93e3e;
+  border-color: #d9a03e;
 }
 
 .pmf-upload-icon {
@@ -397,7 +397,7 @@
 .pmf-error-message,
 .pmf-form-error {
   margin: 0;
-  color: #bf2929;
+  color: #bf8829;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -428,7 +428,7 @@
   width: 36px;
   height: 36px;
   border-radius: 9px;
-  background: #e7f8fa;
+  background: #e8ecf9;
   color: var(--pmf-teal);
 }
 
@@ -471,8 +471,8 @@
 }
 
 .pmf-remove-file:hover {
-  background: #fff0ec;
-  color: #d9432c;
+  background: #fff8ec;
+  color: #d99a2c;
 }
 
 /* =========================================
@@ -525,7 +525,7 @@
 .pmf-finish-option.is-selected {
   border: 2px solid #23385b;
   padding: 11px 12px;
-  background: #effafd;
+  background: #f0f3fc;
 }
 
 .pmf-finish-option input {
@@ -538,7 +538,7 @@
 }
 
 .pmf-finish-option:focus-within {
-  outline: 2px solid #00c8d0;
+  outline: 2px solid #284aa8;
   outline-offset: 3px;
 }
 
@@ -629,7 +629,7 @@
 
 .pmf-submit-button:hover:not(:disabled) {
   transform: translateY(-2px);
-  background: #ff7b61;
+  background: #ffc561;
   box-shadow: 0 7px 18px rgba(255, 105, 76, 0.22);
 }
 
@@ -651,9 +651,9 @@
 .pmf-form-error {
   margin-top: 15px;
   padding: 11px 13px;
-  border: 1px solid #f3c6c6;
+  border: 1px solid #f3e3c6;
   border-radius: 10px;
-  background: #fff5f5;
+  background: #fffbf5;
 }
 
 .pmf-form-success {
@@ -723,7 +723,7 @@
   min-height: 300px;
   overflow: hidden;
   border-radius: 16px;
-  background: #e0f8fb;
+  background: #e3e8f8;
 }
 
 .pmf-preview-grid {
@@ -833,7 +833,7 @@
 }
 
 .pmf-quoting-card li > span {
-  color: #d74d2d;
+  color: #d7992d;
   font-size: 13px;
   font-weight: 800;
   line-height: 1.5;
@@ -856,16 +856,16 @@
   align-items: center;
   gap: 9px;
   padding: 18px 20px;
-  border: 1px solid #b8e9f0;
+  border: 1px solid #b9c8ef;
   border-radius: 17px;
-  background: #e2f7fa;
+  background: #e3e9f9;
   color: var(--pmf-text);
   font-size: 13px;
   line-height: 1.5;
 }
 
 .pmf-contact-note a {
-  color: #008a9b;
+  color: #1d377e;
   font-weight: 800;
   text-decoration: none;
   text-underline-offset: 3px;
@@ -884,7 +884,7 @@
 .pmf-section input:focus-visible,
 .pmf-section select:focus-visible,
 .pmf-section textarea:focus-visible {
-  outline: 2px solid #00b9c7;
+  outline: 2px solid #2647a1;
   outline-offset: 3px;
 }
 

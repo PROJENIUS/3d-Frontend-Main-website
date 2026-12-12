@@ -902,11 +902,11 @@ export default function PhotoTo3DForm() {
                 <div className="p3d-preview-card__empty">
                   <ImageIcon size={30} strokeWidth={1.5} />
 
-                  <strong>Appears here after review</strong>
+                  <strong>Your preview comes after review</strong>
 
                   <p>
-                    We'll notify you when your first preview is ready in My
-                    Account.
+                    We'll send your first design preview by email or WhatsApp
+                    once our designers have reviewed your photos.
                   </p>
                 </div>
               )}

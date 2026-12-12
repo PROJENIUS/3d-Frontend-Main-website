@@ -298,7 +298,7 @@ export default function BulkOrderForm({ onSubmit }) {
       });
 
       setSubmitStatus(
-        "Your bulk quote request was submitted successfully."
+        "Thank you! Your bulk quote request is with our team — we'll reply with per-piece pricing soon."
       );
     } catch (error) {
       setSubmitStatus(

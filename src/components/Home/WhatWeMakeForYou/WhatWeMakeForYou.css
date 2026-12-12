@@ -13,10 +13,10 @@
 ========================================== */
 
 .home-services {
-  --hs-navy: #0b1b3a;
-  --hs-teal: #008b9b;
-  --hs-cyan: #18d5e5;
-  --hs-orange: #ff654b;
+  --hs-navy: #172554;
+  --hs-teal: #1d377e;
+  --hs-cyan: #305acd;
+  --hs-orange: #ffbd4b;
   --hs-text: #10203d;
   --hs-muted: #526581;
   --hs-border: #dce5f1;
@@ -264,7 +264,7 @@
       transparent 0 8px,
       rgb(0 139 155 / 8%) 8px 9px
     ),
-    #dff8fa;
+    #e1e7f8;
 
   box-shadow: 0 12px 28px rgb(0 0 0 / 14%);
 }
@@ -288,24 +288,24 @@
   top: 0;
   left: 0;
   border-right: 38px solid transparent;
-  border-bottom: 22px solid #65d5df;
+  border-bottom: 22px solid #6887dc;
   border-left: 38px solid transparent;
 }
 
 .hs-cube__left {
   top: 22px;
   left: 0;
-  border-top: 22px solid #27b7c5;
+  border-top: 22px solid #2d54bf;
   border-right: 38px solid transparent;
-  border-bottom: 44px solid #1399a8;
+  border-bottom: 44px solid #244297;
 }
 
 .hs-cube__right {
   top: 22px;
   left: 38px;
-  border-top: 22px solid #168fa2;
+  border-top: 22px solid #234195;
   border-right: 38px solid transparent;
-  border-bottom: 44px solid #087b90;
+  border-bottom: 44px solid #1d367b;
 }
 
 .hs-cube__edge {
@@ -369,8 +369,8 @@
 }
 
 .home-services__card {
-  --card-accent: #008b9b;
-  --card-tint: #e3f8fa;
+  --card-accent: #1d377e;
+  --card-tint: #e4eaf9;
 
   position: relative;
   z-index: 0;
@@ -397,8 +397,8 @@
 }
 
 .home-services__card--gift {
-  --card-accent: #ff654b;
-  --card-tint: #fff0e9;
+  --card-accent: #ffbd4b;
+  --card-tint: #fff7e9;
 }
 
 .home-services__card--figurine {
@@ -412,8 +412,8 @@
 }
 
 .home-services__card--design {
-  --card-accent: #087f9b;
-  --card-tint: #e4f6fa;
+  --card-accent: #1f3a84;
+  --card-tint: #e5eaf9;
 }
 
 .home-services__card::after {
@@ -547,7 +547,7 @@
   left: 2px;
   height: 20px;
   border-radius: 2px 2px 5px 5px;
-  background: #ff7058;
+  background: #ffc258;
 }
 
 .hs-gift__lid {
@@ -557,7 +557,7 @@
   width: 29px;
   height: 6px;
   border-radius: 2px;
-  background: #ff927b;
+  background: #ffcf7b;
 }
 
 .hs-gift__ribbon {

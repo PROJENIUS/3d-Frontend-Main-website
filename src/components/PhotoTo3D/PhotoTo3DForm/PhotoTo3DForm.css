@@ -7,9 +7,9 @@
  * NOTES: Stylesheet; preserve selectors and cascade dependencies when editing.
  */
 .p3d-form-section {
-  --p3d-navy: #0b1b3a;
-  --p3d-teal: #009eaa;
-  --p3d-orange: #ff684b;
+  --p3d-navy: #172554;
+  --p3d-teal: #203c8a;
+  --p3d-orange: #ffbd4b;
   --p3d-muted: #536b91;
   --p3d-border: #dce4f0;
   --p3d-background: #f5f8fc;
@@ -153,13 +153,13 @@
 
 .p3d-field input[aria-invalid="true"],
 .p3d-field select[aria-invalid="true"] {
-  border-color: #dc4545;
+  border-color: #dca545;
 }
 
 .p3d-field-error {
   display: block;
   margin: 7px 0 0;
-  color: #c72e37;
+  color: #c78f2e;
   font-size: 12px;
   line-height: 1.5;
 }
@@ -212,12 +212,12 @@
 .p3d-upload:hover,
 .p3d-upload.is-dragging {
   border-color: var(--p3d-teal);
-  background-color: #f0fbfc;
+  background-color: #f0f3fc;
   box-shadow: inset 0 0 0 1px rgb(0 158 170 / 10%);
 }
 
 .p3d-upload.has-error {
-  border-color: #dc4545;
+  border-color: #dca545;
 }
 
 .p3d-upload__input {
@@ -348,7 +348,7 @@
 }
 
 .p3d-upload__add:hover {
-  background: #f0fbfc;
+  background: #f0f3fc;
 }
 
 /* Photo tips */
@@ -371,7 +371,7 @@
 }
 
 .p3d-photo-tips__avoid {
-  background: #ffe2e2;
+  background: #fff4e2;
 }
 
 .p3d-photo-tips strong {
@@ -387,7 +387,7 @@
 }
 
 .p3d-photo-tips__avoid strong {
-  color: #c52d2d;
+  color: #c58d2d;
 }
 
 .p3d-photo-tips p {
@@ -440,7 +440,7 @@
 .p3d-style-card.is-selected {
   border: 2px solid var(--p3d-navy);
   padding: 7px;
-  background: #effbfc;
+  background: #f0f3fb;
   box-shadow: 0 4px 13px rgb(11 27 58 / 6%);
 }
 
@@ -491,7 +491,7 @@
 }
 
 .p3d-figurine-art--chibi {
-  background-color: #ffebe5;
+  background-color: #fff5e5;
 }
 
 .p3d-figurine-art--bust {
@@ -559,7 +559,7 @@
 
 .p3d-figurine-art--chibi .p3d-figurine-art__body,
 .p3d-figurine-art--chibi .p3d-figurine-art__head {
-  background: #ff684b;
+  background: #ffbd4b;
 }
 
 .p3d-figurine-art--bust .p3d-figurine-art__body,
@@ -647,7 +647,7 @@
 }
 
 .p3d-permission input[aria-invalid="true"] {
-  outline: 1px solid #dc4545;
+  outline: 1px solid #dca545;
   outline-offset: 2px;
 }
 
@@ -689,7 +689,7 @@
 }
 
 .p3d-submit-button:hover:not(:disabled) {
-  background: #ff795f;
+  background: #ffc45f;
   box-shadow: 0 8px 20px rgb(255 104 75 / 22%);
   transform: translateY(-2px);
 }
@@ -723,9 +723,9 @@
 }
 
 .p3d-form__status--error {
-  border: 1px solid #f2c0c0;
-  background: #fff0f0;
-  color: #b32323;
+  border: 1px solid #f2e0c0;
+  background: #fffaf0;
+  color: #b37e23;
 }
 
 /* Right-side cards */
@@ -838,7 +838,7 @@
   width: 42px;
   height: 42px;
   border-radius: 13px;
-  background: #e2f7fa;
+  background: #e3e9f9;
   color: var(--p3d-teal);
 }
 

@@ -8,7 +8,7 @@
  */
 .home-bulk-orders {
   --hbo-navy: #0b1b3b;
-  --hbo-teal: #008da0;
+  --hbo-teal: #1e3982;
   --hbo-text: #34547d;
   --hbo-border: #dce5f1;
 
@@ -104,7 +104,7 @@
 
 .hbo-cta:focus-visible,
 .hbo-card:focus-visible {
-  outline: 3px solid #00a8b8;
+  outline: 3px solid #234195;
   outline-offset: 4px;
 }
 
@@ -115,7 +115,7 @@
 }
 
 .hbo-card {
-  --hbo-art-bg: #e0f7fa;
+  --hbo-art-bg: #e2e8f8;
   --hbo-art-line: rgb(0 155 177 / 10%);
 
   position: relative;
@@ -224,7 +224,7 @@
   flex: 0 0 28px;
   place-items: center;
   border-radius: 50%;
-  background: #e7f8fa;
+  background: #e8ecf9;
   color: var(--hbo-teal);
   opacity: 0;
   transform: translateX(-5px);
@@ -240,12 +240,12 @@
 
 /* Card illustration colours */
 .hbo-card--merchandise {
-  --hbo-art-bg: #e0f7fa;
+  --hbo-art-bg: #e2e8f8;
   --hbo-art-line: rgb(0 155 177 / 10%);
 }
 
 .hbo-card--personalized {
-  --hbo-art-bg: #fff0eb;
+  --hbo-art-bg: #fff8eb;
   --hbo-art-line: rgb(255 103 73 / 11%);
 }
 
@@ -287,8 +287,8 @@
   height: 30px;
   place-items: center;
   border-radius: 14px;
-  background: #12b4c5;
-  box-shadow: 4px 4px 0 #078b9b;
+  background: #294cae;
+  box-shadow: 4px 4px 0 #1f3a83;
   color: #fff;
   font-size: 9px;
   font-weight: 900;
@@ -301,10 +301,10 @@
   height: 36px;
   place-items: center;
   padding: 4px;
-  border: 3px solid #ff694c;
+  border: 3px solid #ffbd4c;
   border-radius: 9px;
-  background: #ff694c;
-  box-shadow: 3px 4px 0 #e94d34;
+  background: #ffbd4c;
+  box-shadow: 3px 4px 0 #e9a734;
   transform: perspective(100px) rotateY(-7deg);
   transition: transform 300ms ease;
 }
@@ -371,7 +371,7 @@
 .hbo-organizer__pen--two {
   left: 41px;
   height: 29px;
-  background: #ff694c;
+  background: #ffbd4c;
 }
 
 .hbo-organizer__pen--three {

@@ -12,13 +12,13 @@
 ========================================= */
 
 .home-personalized-gifts {
-  --hpg-bg: #fff0eb;
+  --hpg-bg: #fff8eb;
   --hpg-navy: #0b1b3b;
-  --hpg-teal: #087f91;
-  --hpg-coral: #ff674d;
-  --hpg-coral-dark: #df4932;
+  --hpg-teal: #1d367c;
+  --hpg-coral: #ffbe4d;
+  --hpg-coral-dark: #dfa032;
   --hpg-body: #49658c;
-  --hpg-border: #ffd0c3;
+  --hpg-border: #ffe9c3;
   --hpg-white: #ffffff;
 
   position: relative;
@@ -60,7 +60,7 @@
 .hpg-eyebrow {
   display: inline-block;
   margin-bottom: 23px;
-  color: #bd321e;
+  color: #bd831e;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.5px;
@@ -108,7 +108,7 @@
   width: 100%;
   min-height: 49px;
   padding: 12px 15px;
-  border: 1px solid #ffb6a5;
+  border: 1px solid #ffdea5;
   border-radius: 12px;
   outline: none;
   background: rgb(255 255 255 / 95%);
@@ -150,7 +150,7 @@
 .hpg-name-chip {
   min-height: 40px;
   padding: 9px 16px;
-  border: 1px solid #ffb5a4;
+  border: 1px solid #ffdea4;
   border-radius: 999px;
   background: rgb(255 255 255 / 90%);
   color: var(--hpg-navy);
@@ -169,7 +169,7 @@
 .hpg-name-chip:hover {
   transform: translateY(-2px);
   border-color: var(--hpg-coral);
-  background: #fff8f5;
+  background: #fffbf5;
   box-shadow: 0 5px 13px rgb(11 27 59 / 7%);
 }
 
@@ -255,7 +255,7 @@
 
 .hpg-button--secondary:hover {
   border-color: var(--hpg-teal);
-  background: #f6feff;
+  background: #f8f9fd;
   color: var(--hpg-teal);
 }
 
@@ -282,7 +282,7 @@
   min-height: 290px;
   place-items: center;
   overflow: hidden;
-  background-color: #fff0eb;
+  background-color: #fff8eb;
   background-image: repeating-linear-gradient(
     to bottom,
     transparent 0,
@@ -342,7 +342,7 @@
   overflow: hidden;
   border-radius: 23px;
   background: var(--hpg-coral);
-  box-shadow: 8px 9px 0 #df4932;
+  box-shadow: 8px 9px 0 #dfa032;
   color: #ffffff;
   transition:
     background 250ms ease,
@@ -368,7 +368,7 @@
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background: #fff0eb;
+  background: #fff8eb;
 }
 
 .hpg-keyring__name {

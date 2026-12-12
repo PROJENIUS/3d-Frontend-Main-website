@@ -10,8 +10,8 @@
  .contact-page {
   --contact-ink: #0b1b3b;
   --contact-muted: #486184;
-  --contact-teal: #00c9dc;
-  --contact-coral: #ff684e;
+  --contact-teal: #2a4eb2;
+  --contact-coral: #ffbe4e;
   --contact-border: #dce5f1;
   width: 100%;
   padding: clamp(44px, 5vw, 72px) max(24px, calc((100% - 1188px) / 2)) 76px;
@@ -28,7 +28,7 @@
 .contact-eyebrow {
   display: block;
   margin-bottom: 10px;
-  color: #008eaa;
+  color: #203c8a;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 0.13em;
@@ -103,7 +103,7 @@
 }
 .contact-form-card input:focus,
 .contact-form-card textarea:focus {
-  border-color: #1599d6;
+  border-color: #2d54be;
   box-shadow: 0 0 0 3px rgb(21 153 214 / 13%);
 }
 .contact-form-card input::placeholder,
@@ -191,7 +191,7 @@
 }
 .contact-submit:hover {
   transform: translateY(-2px);
-  background: #ff765f;
+  background: #ffc45f;
   box-shadow: 0 9px 20px rgb(255 104 78 / 22%);
 }
 .contact-submit:disabled {
@@ -228,7 +228,7 @@
   height: 46px;
   place-items: center;
   border-radius: 50%;
-  background: #25d5df;
+  background: #345ed0;
   color: var(--contact-ink);
   font-size: 14px;
   font-weight: 850;
@@ -248,7 +248,7 @@
 }
 .contact-arrow {
   margin-left: auto;
-  color: #25d5df;
+  color: #345ed0;
   font-size: 20px;
 }
 .contact-details-card {
@@ -291,7 +291,7 @@
 }
 .contact-quote-card nav a {
   width: fit-content;
-  color: #008da6;
+  color: #203b86;
   font-size: 13px;
   font-weight: 750;
   text-decoration: none;
@@ -300,7 +300,7 @@
     transform 0.2s ease;
 }
 .contact-quote-card nav a:hover {
-  color: #005d76;
+  color: #162a60;
   transform: translateX(3px);
 }
 .contact-error,
@@ -311,8 +311,8 @@
   font-size: 14px;
 }
 .contact-error {
-  background: #fff0ef;
-  color: #a12820;
+  background: #fff9ef;
+  color: #a17220;
 }
 .contact-success {
   background: #e5fbef;

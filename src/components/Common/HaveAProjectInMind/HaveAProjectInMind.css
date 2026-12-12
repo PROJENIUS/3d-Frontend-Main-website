@@ -13,8 +13,8 @@
    ========================================== */
 
 .home-contact-cta {
-  --cta-navy: #0b1b3a;
-  --cta-coral: #ff674d;
+  --cta-navy: #172554;
+  --cta-coral: #ffbe4d;
   --cta-white: #ffffff;
 
   width: 100%;
@@ -85,7 +85,7 @@
 .home-contact-cta__eyebrow {
   display: none;
   margin-bottom: 12px;
-  color: #39e0e3;
+  color: #486dd4;
   font-family: "DM Sans", Inter, "Segoe UI", sans-serif;
   font-size: 11px;
   font-weight: 800;
@@ -154,7 +154,7 @@
 }
 
 .home-contact-cta__button:focus-visible {
-  outline: 3px solid #64e6e8;
+  outline: 3px solid #6f8cdd;
   outline-offset: 4px;
 }
 
@@ -164,7 +164,7 @@
 }
 
 .home-contact-cta__button--primary:hover {
-  background: #ff8069;
+  background: #ffc869;
   box-shadow: 0 9px 25px rgba(255, 103, 77, 0.2);
 }
 

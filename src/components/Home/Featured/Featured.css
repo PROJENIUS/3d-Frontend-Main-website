@@ -12,8 +12,8 @@
 ========================================= */
 
 .home-featured-products {
-  --hfp-navy: #0b1b3a;
-  --hfp-teal: #008c9b;
+  --hfp-navy: #172554;
+  --hfp-teal: #1d377e;
   --hfp-text: #25476f;
   --hfp-border: #dce5f1;
   --hfp-surface: #ffffff;
@@ -159,11 +159,11 @@
 }
 
 .hfp-art--keychain {
-  background: #dff7fa;
+  background: #e1e7f8;
 }
 
 .hfp-art--vase {
-  background: #fff0eb;
+  background: #fff8eb;
 }
 
 .hfp-art--moon {
@@ -208,8 +208,8 @@
 }
 
 .hfp-badge--highlight {
-  background: #fff0e9;
-  color: #bd381f;
+  background: #fff7e9;
+  color: #bd831f;
 }
 
 /* Keychain illustration */
@@ -243,8 +243,8 @@
   width: 168px;
   height: 77px;
   border-radius: 28px;
-  background: #11b2c4;
-  box-shadow: 8px 8px 0 #078b9c;
+  background: #284cad;
+  box-shadow: 8px 8px 0 #1f3a84;
   color: white;
   place-items: center;
 }
@@ -256,7 +256,7 @@
   width: 15px;
   height: 15px;
   border-radius: 50%;
-  background: #e5fbfd;
+  background: #e8edfa;
   content: "";
 }
 
@@ -273,8 +273,8 @@
   height: 180px;
   overflow: hidden;
   border-radius: 25% 25% 48% 48% / 8% 8% 42% 42%;
-  background: #ff684e;
-  box-shadow: inset -8px -4px 0 #e64e35;
+  background: #ffbe4e;
+  box-shadow: inset -8px -4px 0 #e6a535;
   transform-origin: center bottom;
   transition: transform 400ms ease;
 }
@@ -299,7 +299,7 @@
   left: -8%;
   width: 116%;
   height: 26px;
-  border-bottom: 3px solid #ffb7a7;
+  border-bottom: 3px solid #ffdfa7;
   border-radius: 50%;
 }
 
@@ -554,19 +554,19 @@
 }
 
 .hfp-card__stock--made-to-order {
-  color: #00889b;
+  color: #1d377e;
 }
 
 .hfp-card__stock--made-to-order > span {
-  background: #00889b;
+  background: #1d377e;
 }
 
 .hfp-card__stock--low-stock {
-  color: #c04a00;
+  color: #c07a00;
 }
 
 .hfp-card__stock--low-stock > span {
-  background: #c04a00;
+  background: #c07a00;
 }
 
 /* Action buttons */
@@ -608,7 +608,7 @@
 .hfp-view-all:focus-visible,
 .hfp-card__title-link:focus-visible,
 .hfp-card__art-link:focus-visible {
-  outline: 3px solid #17bdcb;
+  outline: 3px solid #2b50b7;
   outline-offset: 4px;
 }
 

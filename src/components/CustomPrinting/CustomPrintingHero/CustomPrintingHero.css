@@ -9,12 +9,12 @@
 
  /* Custom Print Hero — compatible with CustomPrintHero.jsx */
 .custom-print-hero {
-  --hero-navy: #0b1b3a;
+  --hero-navy: #172554;
   --hero-pill: #162c53;
   --hero-line: rgba(49, 91, 145, 0.2);
   --hero-text: #fff;
   --hero-muted: #cbd8f1;
-  --hero-accent: #00c8d0;
+  --hero-accent: #284aa8;
   position: relative;
   isolation: isolate;
   width: 100%;

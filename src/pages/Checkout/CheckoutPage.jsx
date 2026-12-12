@@ -101,6 +101,8 @@ export default function CheckoutPage() {
   const [payment, setPayment] = useState("upi");
   const [accepted, setAccepted] = useState(false);
   const [message, setMessage] = useState("");
+  const [submitting, setSubmitting] = useState(false);
+  const [placedOrder, setPlacedOrder] = useState(null);
   const [shippingThreshold, setShippingThreshold] = useState(999);
 
   useEffect(() => {
@@ -140,7 +142,9 @@ export default function CheckoutPage() {
 
   async function submit(event) {
     event.preventDefault();
+    if (submitting) return;
     setMessage("");
+    setSubmitting(true);
     try {
       const result = await apiRequest("/orders", {
         method: "POST",
@@ -159,14 +163,53 @@ export default function CheckoutPage() {
           couponCode: cart.coupon?.code || '', 
         }),
       });
+      // Keep the confirmation details before the cart is emptied.
+      setPlacedOrder({
+        orderNumber: result.data?.orderNumber || "",
+        total: result.data?.total ?? total,
+        email: form.email,
+        payment,
+      });
       cart.clear();
-      setMessage(
-        `Order ${result.data?.orderNumber || ""} was saved. ${result.message || "Our team will confirm the next steps."}`,
-      );
+      window.scrollTo({ top: 0, behavior: "smooth" });
     } catch (error) {
       setMessage(error.message || "Unable to place order. Please try again.");
+    } finally {
+      setSubmitting(false);
     }
   }
+
+  if (placedOrder)
+    return (
+      <main className="checkout-page">
+        <div className="checkout-inner">
+          <Reveal className="checkout-empty checkout-success" role="status">
+            <span aria-hidden="true">🎉</span>
+            <h1>Thank you — your order is in!</h1>
+            {placedOrder.orderNumber && (
+              <p className="checkout-order-number">
+                Order number <strong>{placedOrder.orderNumber}</strong>
+              </p>
+            )}
+            <p>
+              Total {formatPrice(placedOrder.total)}. Our studio will review your
+              order and contact you at <strong>{placedOrder.email}</strong> to
+              confirm{" "}
+              {placedOrder.payment === "cod" ? "delivery" : "payment and delivery"}.
+            </p>
+            <p>Please keep your order number for any questions.</p>
+            <div className="checkout-success-actions">
+              <Link className="checkout-primary" to="/shop">
+                Continue shopping
+              </Link>
+              <Link className="checkout-secondary" to="/contact">
+                Contact the studio
+              </Link>
+            </div>
+          </Reveal>
+        </div>
+      </main>
+    );
 
   if (!items.length)
     return (
@@ -191,8 +234,7 @@ export default function CheckoutPage() {
           <Reveal className="checkout-heading">
             <h1>Checkout</h1>
             <p>
-              Have an account? <Link to="/contact">Sign in</Link> · or continue
-              as guest
+              No account needed — just fill in your details below.
             </p>
           </Reveal>
           <form className="checkout-form" onSubmit={submit}>
@@ -362,8 +404,8 @@ export default function CheckoutPage() {
                 personalised items are made to order.
               </label>
             </Reveal>
-            <button className="checkout-primary checkout-submit" type="submit">
-              Place order · {formatPrice(total)}
+            <button className="checkout-primary checkout-submit" type="submit" disabled={submitting} aria-busy={submitting}>
+              {submitting ? "Placing your order…" : `Place order · ${formatPrice(total)}`}
             </button>
             {message && (
               <p className="checkout-message" role="status">

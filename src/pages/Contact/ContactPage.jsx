@@ -10,9 +10,10 @@
  * NOTES: Generated documentation header proposal; verify before inserting. No application logic is changed.
  */
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import useDocumentTitle from "../../hooks/useDocumentTitle.js";
 import { submitInquiry } from "../../utils/submission.js";
+import { whatsappLink } from "../../utils/siteInfo.js";
 import "./ContactPage.css";
 
 const topics = [
@@ -31,7 +32,11 @@ const quickLinks = [
 
 export default function ContactPage() {
   useDocumentTitle("Contact");
-  const [topic, setTopic] = useState(topics[0]);
+  const [params] = useSearchParams();
+  const askedProduct = params.get("product") || "";
+  const [topic, setTopic] = useState(
+    params.get("topic") === "quote" ? "Custom quote" : topics[0],
+  );
   const [state, setState] = useState({
     loading: false,
     error: "",
@@ -147,6 +152,11 @@ export default function ContactPage() {
               name="message"
               rows="5"
               placeholder="How can we help?"
+              defaultValue={
+                askedProduct
+                  ? `Hi! I'd like a quote for "${askedProduct}". Quantity, colour and any details: `
+                  : undefined
+              }
               required
             />
           </label>
@@ -176,7 +186,7 @@ export default function ContactPage() {
         <aside className="contact-sidebar">
           <a
             className="contact-whatsapp contact-reveal"
-            href="https://wa.me/"
+            href={whatsappLink()}
             target="_blank"
             rel="noreferrer"
             aria-label="Open WhatsApp to contact the studio"

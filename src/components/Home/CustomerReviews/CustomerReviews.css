@@ -8,8 +8,8 @@
  */
 
 .home-reviews {
-  --reviews-navy: #0b1b3a;
-  --reviews-teal: #008c9e;
+  --reviews-navy: #172554;
+  --reviews-teal: #1e3880;
   --reviews-text: #29466f;
   --reviews-muted: #647895;
   --reviews-border: #dce5f1;
@@ -166,7 +166,7 @@
 }
 
 .home-reviews__card:hover {
-  border-color: #b9dce5;
+  border-color: #b9c5e5;
   box-shadow: 0 14px 34px rgb(11 27 58 / 8%);
   transform: translate3d(0, -5px, 0);
 }

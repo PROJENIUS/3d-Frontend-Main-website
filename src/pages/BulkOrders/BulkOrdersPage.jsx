@@ -2,21 +2,43 @@
  * FILE: BulkOrdersPage.jsx
  * PATH: ProJenius-3D-Website-Frontend/src/pages/BulkOrders/BulkOrdersPage.jsx
  * PROJECT: ProJenius 3D Printing
- * PURPOSE: BulkOrders page or management screen.
- * EXPORTS/DECLARATIONS: BulkOrdersPage
- * IMPORTS: ../../components/BulkOrders/BulkOrderForm/BulkOrderForm, ../../components/BulkOrders/BulkOrdersHero/BulkOrdersHero
- * HOOKS: None detected by static scan.
- * API PATH LITERALS: No literal /api path detected; dynamic endpoint construction may still exist.
- * NOTES: Generated documentation header proposal; verify before inserting. No application logic is changed.
+ * PURPOSE: Bulk & event orders page — sends the bulk quote form to the enquiries API.
+ * IMPORTS: BulkOrderForm, BulkOrdersHero, ../../utils/submission.js
  */
 import BulkOrderForm from "../../components/BulkOrders/BulkOrderForm/BulkOrderForm";
 import BulkOrdersHero from "../../components/BulkOrders/BulkOrdersHero/BulkOrdersHero";
+import useDocumentTitle from "../../hooks/useDocumentTitle.js";
+import { submitInquiry } from "../../utils/submission.js";
+
+async function sendBulkRequest({ files = [], productLabel, ...form }) {
+  const details = [
+    `Product: ${productLabel}`,
+    `Purpose: ${form.purpose}`,
+    `Quantity: ${form.quantity}`,
+    `Event date: ${form.eventDate || "Not given"}`,
+    `Budget: ${form.budget}`,
+    `Organisation: ${form.organisation || "—"}`,
+    "",
+    form.requirements || "No extra requirements given.",
+  ].join("\n");
+
+  const result = await submitInquiry({
+    ...form,
+    kind: "bulk",
+    subject: `Bulk order: ${form.quantity} × ${productLabel}`,
+    details,
+    attachments: files,
+  });
+  if (!result.ok) throw new Error(result.message);
+  return result.data;
+}
 
 export default function BulkOrdersPage() {
+  useDocumentTitle("Bulk & Event Orders");
   return (
     <main>
       <BulkOrdersHero />
-      <BulkOrderForm />
+      <BulkOrderForm onSubmit={sendBulkRequest} />
     </main>
   );
 }

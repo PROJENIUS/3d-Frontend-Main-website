@@ -25,28 +25,28 @@ function Illustration({ type }) {
     case "vase":
       return (
         <svg viewBox="0 0 220 220" aria-hidden="true">
-          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#0b1b3a" opacity=".08" />
-          <path d="M83 28 Q86 48 70 79 Q49 120 66 157 Q78 184 110 184 Q142 184 154 157 Q171 120 150 79 Q134 48 137 28Z" fill="#ff674b" />
-          <ellipse cx="110" cy="28" rx="27" ry="7" fill="#0b1b3a" />
-          <path d="M70 95 Q110 111 150 95 M65 119 Q110 136 155 119 M72 143 Q110 159 148 143" fill="none" stroke="#ffb29e" strokeWidth="3" />
-          <path d="M83 30 Q86 49 70 79 Q49 120 66 157" fill="none" stroke="#f35439" strokeWidth="3" />
+          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#172554" opacity=".08" />
+          <path d="M83 28 Q86 48 70 79 Q49 120 66 157 Q78 184 110 184 Q142 184 154 157 Q171 120 150 79 Q134 48 137 28Z" fill="#ffbd4b" />
+          <ellipse cx="110" cy="28" rx="27" ry="7" fill="#172554" />
+          <path d="M70 95 Q110 111 150 95 M65 119 Q110 136 155 119 M72 143 Q110 159 148 143" fill="none" stroke="#ffdb9e" strokeWidth="3" />
+          <path d="M83 30 Q86 49 70 79 Q49 120 66 157" fill="none" stroke="#f3af39" strokeWidth="3" />
         </svg>
       );
     case "cube":
       return (
         <svg viewBox="0 0 220 220" aria-hidden="true">
-          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#0b1b3a" opacity=".08" />
-          <path d="M110 40 177 78 110 118 43 78Z" fill="#72d3df" />
-          <path d="M43 78 110 118 110 181 43 143Z" fill="#14b4c6" />
-          <path d="M177 78 110 118 110 181 177 143Z" fill="#078c9e" />
-          <path d="M110 40 110 118 M43 78 110 118 177 78 M110 118 110 181" fill="none" stroke="#0b1b3a" strokeWidth="2" strokeDasharray="5 5" opacity=".45" />
+          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#172554" opacity=".08" />
+          <path d="M110 40 177 78 110 118 43 78Z" fill="#738fde" />
+          <path d="M43 78 110 118 110 181 43 143Z" fill="#294db1" />
+          <path d="M177 78 110 118 110 181 177 143Z" fill="#1f3b86" />
+          <path d="M110 40 110 118 M43 78 110 118 177 78 M110 118 110 181" fill="none" stroke="#172554" strokeWidth="2" strokeDasharray="5 5" opacity=".45" />
         </svg>
       );
     case "person":
       return (
         <svg viewBox="0 0 220 220" aria-hidden="true">
-          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#0b1b3a" opacity=".08" />
-          <ellipse cx="110" cy="180" rx="55" ry="10" fill="#0b1b3a" />
+          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#172554" opacity=".08" />
+          <ellipse cx="110" cy="180" rx="55" ry="10" fill="#172554" />
           <circle cx="110" cy="67" r="32" fill="#f8b936" />
           <path d="M110 35 A32 32 0 0 1 110 99Z" fill="#d99416" />
           <path d="M110 99 Q74 109 73 178 L147 178 Q146 109 110 99Z" fill="#f8b936" />
@@ -57,10 +57,10 @@ function Illustration({ type }) {
     case "dinosaur":
       return (
         <svg viewBox="0 0 220 220" aria-hidden="true">
-          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#0b1b3a" opacity=".08" />
+          <ellipse cx="110" cy="194" rx="76" ry="10" fill="#172554" opacity=".08" />
           <path d="M49 149 Q69 110 107 109 Q143 107 162 77 Q172 57 190 66 Q208 75 197 93 Q190 104 177 104 Q169 139 139 151 Q98 166 49 149Z" fill="#8bd039" />
           <path d="M83 147 83 178 Q83 188 92 188 Q101 188 101 178 L101 153 M139 148 139 179 Q139 188 148 188 Q157 188 157 179 L157 135" fill="#619f25" />
-          <circle cx="185" cy="82" r="5" fill="#0b1b3a" />
+          <circle cx="185" cy="82" r="5" fill="#172554" />
           <path d="M91 119 91 148 M111 113 111 151 M131 105 131 145 M151 94 151 132" stroke="#c8ef91" strokeWidth="4" fill="none" />
         </svg>
       );

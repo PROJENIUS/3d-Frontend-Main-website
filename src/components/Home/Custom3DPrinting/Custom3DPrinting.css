@@ -16,8 +16,8 @@
 .home-custom-printing {
   --hcustom-bg: #0b1a38;
   --hcustom-panel: #15294e;
-  --hcustom-cyan: #00d9f5;
-  --hcustom-coral: #ff6248;
+  --hcustom-cyan: #2f57c6;
+  --hcustom-coral: #ffbc48;
   --hcustom-white: #ffffff;
   --hcustom-muted: #c4d0e8;
   --hcustom-border: #2a4068;
@@ -222,7 +222,7 @@
 
   border-radius: 13px;
 
-  background-color: #e1f7f9;
+  background-color: #e2e8f8;
   background-image: repeating-linear-gradient(
     0deg,
     transparent 0,
@@ -318,7 +318,7 @@
   left: 50%;
   width: 72%;
   height: 72%;
-  background: #70d1dd;
+  background: #708ddd;
   transform: translateX(-50%) rotate(45deg) scaleY(0.68);
 }
 
@@ -327,7 +327,7 @@
   left: 14%;
   width: 36%;
   height: 47%;
-  background: #12b4c7;
+  background: #294db0;
   clip-path: polygon(0 0, 100% 42%, 100% 100%, 0 58%);
 }
 
@@ -336,7 +336,7 @@
   right: 14%;
   width: 36%;
   height: 47%;
-  background: #0c899c;
+  background: #203c88;
   clip-path: polygon(0 42%, 100% 0, 100% 58%, 0 100%);
 }
 
@@ -588,7 +588,7 @@
 }
 
 .hcustom-button--primary:hover {
-  background: #ff795f;
+  background: #ffc45f;
   box-shadow: 0 9px 24px rgb(255 98 72 / 23%);
 }
 

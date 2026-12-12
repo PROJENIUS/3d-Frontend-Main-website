@@ -9,7 +9,7 @@
 .bulk-order-hero {
   --bulk-navy: #101e43;
   --bulk-muted: #405783;
-  --bulk-orange: #ff654b;
+  --bulk-orange: #ffbd4b;
   --bulk-lavender: #edebff;
 
   position: relative;
@@ -154,7 +154,7 @@
 }
 
 .bulk-order-hero__cta:hover {
-  background: #ff5037;
+  background: #ffb637;
   box-shadow: 0 8px 22px rgb(255 101 75 / 22%);
   transform: translateY(-2px);
 }
@@ -357,7 +357,7 @@
 .bulk-bottle-straw--two {
   left: 64%;
   height: 23%;
-  background: #ff654b;
+  background: #ffbd4b;
 }
 
 .bulk-bottle-straw--three {
@@ -436,7 +436,7 @@
 /* Nameplate */
 
 .bulk-illustration--nameplate {
-  background: #fff0ec;
+  background: #fff8ec;
 }
 
 .bulk-nameplate {
@@ -452,11 +452,11 @@
   width: 74%;
   height: 34%;
 
-  border: 7px solid #ff654b;
+  border: 7px solid #ffbd4b;
   border-radius: 13px;
 
-  background: #ff654b;
-  box-shadow: 5px 5px 0 #df4935;
+  background: #ffbd4b;
+  box-shadow: 5px 5px 0 #dfa135;
 }
 
 .bulk-nameplate span {
@@ -583,7 +583,7 @@
   .bulk-nameplate {
     border-width: 4px;
     border-radius: 8px;
-    box-shadow: 3px 3px 0 #df4935;
+    box-shadow: 3px 3px 0 #dfa135;
   }
 
   .bulk-nameplate span {

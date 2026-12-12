@@ -50,16 +50,16 @@ function QuickActionIcon({ type }) {
   if (type === "vase") {
     return (
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <ellipse cx="32" cy="53" rx="18" ry="4" fill="#ffd0c4" />
+        <ellipse cx="32" cy="53" rx="18" ry="4" fill="#ffe9c4" />
         <path
           d="M24 13h16l-2 8c0 5 7 13 7 21 0 10-5 15-13 15S19 52 19 42c0-8 7-16 7-21z"
-          fill="#ff684e"
+          fill="#ffbe4e"
         />
         <path d="M24 13h16l-1 4H25z" fill="#142747" />
         <path
           d="M23 29c6 3 12 3 19 0M21 38c8 3 14 3 22 0M22 47c7 3 13 3 20 0"
           fill="none"
-          stroke="#ffad98"
+          stroke="#ffd998"
           strokeWidth="2"
           strokeLinecap="round"
         />
@@ -87,9 +87,9 @@ function QuickActionIcon({ type }) {
   if (type === "cube") {
     return (
       <svg viewBox="0 0 64 64" aria-hidden="true">
-        <path d="M32 8 52 19 32 30 12 19z" fill="#43cbd7" />
-        <path d="M12 19 32 30v25L12 44z" fill="#13a9b9" />
-        <path d="M52 19 32 30v25l20-11z" fill="#07889c" />
+        <path d="M32 8 52 19 32 30 12 19z" fill="#466cd4" />
+        <path d="M12 19 32 30v25L12 44z" fill="#2748a5" />
+        <path d="M52 19 32 30v25l20-11z" fill="#1f3a84" />
         <path
           d="M32 30v25M22 13l20 11M22 25v16"
           fill="none"
@@ -123,9 +123,9 @@ function VaseIllustration() {
     >
       <defs>
         <linearGradient id="heroVaseBody" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stopColor="#ff765e" />
-          <stop offset="65%" stopColor="#ff684d" />
-          <stop offset="100%" stopColor="#e64e34" />
+          <stop offset="0%" stopColor="#ffc45e" />
+          <stop offset="65%" stopColor="#ffbe4d" />
+          <stop offset="100%" stopColor="#e6a534" />
         </linearGradient>
 
         <linearGradient
@@ -135,8 +135,8 @@ function VaseIllustration() {
           x2="1"
           y2="0"
         >
-          <stop offset="0%" stopColor="#ffb1a0" />
-          <stop offset="100%" stopColor="#ff8c77" />
+          <stop offset="0%" stopColor="#ffdca0" />
+          <stop offset="100%" stopColor="#ffcd77" />
         </linearGradient>
       </defs>
 
@@ -151,7 +151,7 @@ function VaseIllustration() {
 
       <path
         d="M112 35 C110 78 78 130 69 184 C54 267 94 331 163 340 C237 350 284 290 281 216 C279 157 242 98 237 35Z"
-        fill="#df4d34"
+        fill="#dfa034"
         transform="translate(7 4)"
       />
 
@@ -177,7 +177,7 @@ function VaseIllustration() {
       <path
         d="M110 53c-7 52-35 93-39 144-5 61 20 107 62 127"
         fill="none"
-        stroke="#ff9a85"
+        stroke="#ffd285"
         strokeWidth="5"
         strokeLinecap="round"
         opacity=".65"

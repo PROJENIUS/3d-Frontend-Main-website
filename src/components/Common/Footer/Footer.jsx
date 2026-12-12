@@ -14,23 +14,26 @@ import { Link } from "react-router-dom";
 import { ExternalLink } from "lucide-react";
 import logo from "../../../assets/Common/Logo/logo.png";
 import "./Footer.css";
+import { SOCIAL_LINKS } from "../../../utils/siteInfo.js";
 
 const COMPANY_WEBSITE = "https://projenius.in/";
 
 const quickLinks = [
   { label: "Home", path: "/" },
+  { label: "Our Work", path: "/our-work" },
   { label: "About Us", path: "/about" },
+  { label: "How It Works", path: "/how-it-works" },
   { label: "FAQs", path: "/faq" },
   { label: "Contact", path: "/contact" },
-  { label: "My Account", path: "/login" },
 ];
 
 const shopLinks = [
-  { label: "All Products", path: "/shop" },
-  { label: "Keychains", path: "/shop?category=Keychains" },
-  { label: "Home Decor", path: "/shop?category=Home%20Decor" },
-  { label: "Toys & Creative Kits", path: "/kids-creative-kits" },
-  { label: "Gifts", path: "/personalized-gifts" },
+  { label: "Shop All", path: "/shop" },
+  { label: "Personalized Gifts", path: "/personalized-gifts" },
+  { label: "Home & Lifestyle", path: "/shop?category=Home%20%26%20Lifestyle" },
+  { label: "Kids & STEM Learning", path: "/kids-creative-kits" },
+  { label: "Tamil & Traditional", path: "/shop?category=Tamil%20%26%20Traditional" },
+  { label: "Corporate & Events", path: "/shop?category=Corporate%20%26%20Events" },
 ];
 
 const serviceLinks = [
@@ -41,28 +44,7 @@ const serviceLinks = [
   { label: "3D Design & Prototyping", path: "/design-services" },
 ];
 
-const socialLinks = [
-  {
-    label: "Instagram",
-    shortLabel: "IG",
-    href: "https://www.instagram.com/",
-  },
-  {
-    label: "YouTube",
-    shortLabel: "YT",
-    href: "https://www.youtube.com/",
-  },
-  {
-    label: "LinkedIn",
-    shortLabel: "in",
-    href: "https://www.linkedin.com/",
-  },
-  {
-    label: "WhatsApp",
-    shortLabel: "WA",
-    href: "https://wa.me/",
-  },
-];
+const socialLinks = SOCIAL_LINKS;
 
 function FooterLinkColumn({ title, links }) {
   return (
@@ -154,6 +136,7 @@ export default function Footer() {
             <Link to="/shipping">Shipping</Link>
             <Link to="/returns">Returns &amp; Refunds</Link>
             <Link to="/privacy">Privacy</Link>
+            <Link to="/terms">Terms</Link>
           </nav>
 
           {/* COMPANY WEBSITE BUTTON */}

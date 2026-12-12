@@ -260,19 +260,19 @@ function PreviewCube({ hasFiles }) {
           cy="250"
           rx="105"
           ry="12"
-          fill="#0b1b3a"
+          fill="#172554"
           opacity=".09"
         />
 
         <g className="pmf-cube-rotation">
-          <polygon points="150,32 245,88 150,143 55,88" fill="#71d2dc" />
-          <polygon points="55,88 150,143 150,244 55,188" fill="#12b4c6" />
-          <polygon points="150,143 245,88 245,188 150,244" fill="#078a9a" />
+          <polygon points="150,32 245,88 150,143 55,88" fill="#718edc" />
+          <polygon points="55,88 150,143 150,244 55,188" fill="#294daf" />
+          <polygon points="150,143 245,88 245,188 150,244" fill="#1f3982" />
 
           <path
             d="M150 143 V244 M55 88 L150 143 L245 88"
             fill="none"
-            stroke="#07556b"
+            stroke="#16295c"
             strokeWidth="2.5"
             strokeDasharray="6 7"
             opacity=".8"
@@ -323,7 +323,7 @@ function PreviewSidebar({ hasFiles }) {
           <li>
             <span>3</span>
             <p>
-              <strong>Quote</strong> — price and timeline in your account
+              <strong>Quote</strong> — price and timeline by email or WhatsApp
             </p>
           </li>
           <li>

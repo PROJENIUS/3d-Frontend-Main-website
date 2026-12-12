@@ -193,6 +193,9 @@ export default function CustomerReviews() {
     reviews.length * 9
   )}s`;
 
+  // Show only genuine, published reviews: hide the section when there are none.
+  if (!loading && (error || reviews.length === 0)) return null;
+
   return (
     <section
       ref={sectionRef}

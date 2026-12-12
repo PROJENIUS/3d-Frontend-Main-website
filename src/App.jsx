@@ -11,6 +11,9 @@
  */
 
 import { Routes, Route, Navigate } from "react-router-dom";
+import PolicyPage from "./pages/Policies/PolicyPage.jsx";
+import OurWorkPage from "./pages/OurWork/OurWorkPage.jsx";
+import HowItWorksPage from "./pages/HowItWorks/HowItWorksPage.jsx";
 
 import WebsiteLayout from "./layouts/WebsiteLayout.jsx";
 
@@ -68,6 +71,12 @@ export default function App() {
         <Route path="/contact" element={<ContactPage />} />
 
         {/* Redirect unknown routes to Home */}
+        <Route path="/our-work" element={<OurWorkPage />} />
+        <Route path="/how-it-works" element={<HowItWorksPage />} />
+        <Route path="/shipping" element={<PolicyPage policy="shipping" />} />
+        <Route path="/returns" element={<PolicyPage policy="returns" />} />
+        <Route path="/privacy" element={<PolicyPage policy="privacy" />} />
+        <Route path="/terms" element={<PolicyPage policy="terms" />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Route>
     </Routes>

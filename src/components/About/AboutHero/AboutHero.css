@@ -7,9 +7,9 @@
  * NOTES: Stylesheet; preserve selectors and cascade dependencies when editing.
  */
 .about-hero {
-  --about-navy: #0b1b3a;
+  --about-navy: #172554;
   --about-muted: #45638d;
-  --about-teal: #008d9b;
+  --about-teal: #1d377e;
 
   position: relative;
   width: 100%;
@@ -123,11 +123,11 @@
 }
 
 .about-hero__card--peach {
-  background-color: #ffede7;
+  background-color: #fff6e7;
 }
 
 .about-hero__card--cyan {
-  background-color: #e0f8fa;
+  background-color: #e2e8f8;
 }
 
 .about-hero__card--yellow {

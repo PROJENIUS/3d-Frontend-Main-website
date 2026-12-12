@@ -13,8 +13,8 @@
 
 .home-who {
   --who-navy: #0b1a3a;
-  --who-teal: #087f91;
-  --who-orange: #ff654b;
+  --who-teal: #1d367c;
+  --who-orange: #ffbd4b;
   --who-body: #344d70;
   --who-background: #f5f7fa;
 
@@ -135,7 +135,7 @@
 
 .who-visuals__item--three {
   grid-column: 2;
-  background-color: #dff7fa;
+  background-color: #e1e7f8;
 }
 
 .who-visuals__item:hover {
@@ -304,7 +304,7 @@
    ========================================= */
 
 .who-art--phone {
-  --phone-teal: #087f91;
+  --phone-teal: #1d367c;
 }
 
 .who-art__phone {
@@ -336,7 +336,7 @@
   left: 39%;
   width: 13%;
   height: 29%;
-  background: #0aafc0;
+  background: #2648a4;
   transform: skew(-22deg);
 }
 
@@ -346,7 +346,7 @@
   left: 27%;
   width: 46%;
   height: 7%;
-  background: #078b9c;
+  background: #1f3a84;
   clip-path: polygon(15% 0, 85% 0, 100% 100%, 0 100%);
 }
 

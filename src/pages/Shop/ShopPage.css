@@ -8,9 +8,9 @@
  */
 /* Shop page — responsive catalogue layout */
 .shop-page {
-  --shop-ink: #0b1b3a;
+  --shop-ink: #172554;
   --shop-muted: #536987;
-  --shop-teal: #008e9c;
+  --shop-teal: #1e377e;
   --shop-border: #dce4ef;
   color: var(--shop-ink);
   background: #f5f7fa;
@@ -72,7 +72,7 @@
     background 0.2s;
 }
 .shop-search:focus-within {
-  border-color: #12b8c6;
+  border-color: #294daf;
   background: #fff;
   box-shadow: 0 0 0 3px #12b8c61c;
 }
@@ -120,8 +120,8 @@
     transform 0.2s;
 }
 .shop-category-pill:hover {
-  border-color: #9bdde2;
-  background: #eefbfc;
+  border-color: #9baee2;
+  background: #eff2fb;
   transform: translateY(-1px);
 }
 .shop-category-pill.is-active {
@@ -220,7 +220,7 @@
   font-weight: 500;
 }
 .shop-sort-field select:focus-visible {
-  outline: 2px solid #14c4d0;
+  outline: 2px solid #2b51b9;
   outline-offset: 2px;
 }
 .shop-filter-promo {
@@ -229,14 +229,14 @@
   margin-top: 22px;
   padding: 14px;
   border-radius: 14px;
-  background: #e2f7f9;
+  background: #e3e8f8;
   color: var(--shop-ink);
 }
 .shop-filter-promo strong {
   font-size: 12px;
 }
 .shop-filter-promo span {
-  color: #176c7b;
+  color: #1c3476;
   font-size: 11px;
   line-height: 1.5;
 }

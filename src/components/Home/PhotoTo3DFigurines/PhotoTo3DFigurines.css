@@ -12,9 +12,9 @@
    ========================================= */
 
 .home-photo-3d {
-  --hp3d-navy: #0b1b3a;
-  --hp3d-teal: #008da1;
-  --hp3d-coral: #ff684b;
+  --hp3d-navy: #172554;
+  --hp3d-teal: #1f3982;
+  --hp3d-coral: #ffbd4b;
   --hp3d-text: #344f75;
   --hp3d-muted: #526b8d;
   --hp3d-border: #dce5f1;
@@ -96,9 +96,9 @@
   width: 100%;
   max-width: 560px;
   padding: 15px 17px;
-  border: 1px solid #aeeaf2;
+  border: 1px solid #b3c2ed;
   border-radius: 18px;
-  background: #e3f8fb;
+  background: #e5eaf9;
   color: var(--hp3d-navy);
   transition:
     border-color 220ms ease,
@@ -120,8 +120,8 @@
 
 .home-photo-3d__notice:hover {
   transform: translateY(-2px);
-  border-color: #71d7e5;
-  background: #d9f5f9;
+  border-color: #7793df;
+  background: #dbe3f7;
 }
 
 /* =========================================
@@ -164,7 +164,7 @@
 
 .home-photo-3d__button:hover {
   transform: translateY(-3px);
-  background: #ff795f;
+  background: #ffc45f;
   color: #07152d;
   box-shadow: 0 9px 22px rgb(255 104 75 / 20%);
 }
@@ -255,7 +255,7 @@
   overflow: hidden;
   border-radius: 8px;
   background: #f9b93d;
-  box-shadow: 0 7px 0 #0b1b3a;
+  box-shadow: 0 7px 0 #172554;
   transform: translateY(-2%);
   transition: transform 350ms ease;
 }
@@ -395,8 +395,8 @@
 .home-photo-3d__step:hover {
   z-index: 1;
   transform: translateY(-5px) rotate(-1deg);
-  border-color: #a5dfe9;
-  background: #fbfeff;
+  border-color: #a5b7e9;
+  background: #fcfcfe;
   box-shadow: 0 12px 25px rgb(11 27 58 / 7%);
 }
 
@@ -714,7 +714,7 @@
 
 .home-photo-3d__step:hover {
   transform: translateY(-4px);
-  border-color: #a5dfe9;
+  border-color: #a5b7e9;
   box-shadow: 0 10px 22px rgb(11 27 58 / 7%);
 }
 

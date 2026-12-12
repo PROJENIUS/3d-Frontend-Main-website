@@ -7,10 +7,10 @@
  * NOTES: Stylesheet; preserve selectors and cascade dependencies when editing.
  */
 .mission-vision {
-  --mv-navy: #0b1b3a;
+  --mv-navy: #172554;
   --mv-card: #162b50;
-  --mv-cyan: #12d8ed;
-  --mv-coral: #ff6b55;
+  --mv-cyan: #305bcf;
+  --mv-coral: #ffc155;
   --mv-white: #ffffff;
   --mv-description: #d4dff1;
 

@@ -86,7 +86,26 @@ export function normalizeProduct(product) {
     status,
     visual,
     imageUrl: product?.imageUrl || product?.images?.[0]?.url || '',
+    gallery: [...new Set([product?.imageUrl, ...(product?.images || []).map((image) => image?.url || image)].filter(Boolean))],
+    colours: String(product?.colours || '').split(',').map((colour) => colour.trim()).filter(Boolean),
+    dimensions: product?.dimensions || '',
+    material: product?.material || '',
+    quoteOnly: Boolean(product?.quoteOnly),
     personalize: Boolean(product?.personalize),
     personalized: Boolean(product?.personalize),
+    // Brief: clear "Ready-made" / "Customisable" label from the real product setup.
+    productType: product?.personalize ? 'Customisable' : product?.madeToOrder ? 'Made to order' : 'Ready-made',
   };
+}
+
+/** Compare category names loosely: case, spaces, "&"/"and" and plural "s" are ignored. */
+export function categoryKey(value) {
+  return String(value || '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/[^a-z0-9]+/g, ' ')
+    .trim()
+    .split(' ')
+    .map((word) => word.replace(/s$/, ''))
+    .join('');
 }

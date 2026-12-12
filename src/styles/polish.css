@@ -9,15 +9,15 @@
  */
 
 :root {
-  --pj-navy: #012a79;
-  --pj-ink: #0b1b3a;
-  --pj-teal: #0e7490;
-  --pj-cyan: #01c0d2;
-  --pj-coral: #ff6b4a;
+  --pj-navy: #172554;      /* brief: primary navy */
+  --pj-ink: #172554;
+  --pj-teal: #b45309;      /* badge text: amber-dark, readable on white */
+  --pj-cyan: #f59e0b;      /* brief: accent amber */
+  --pj-coral: #f59e0b;
   --pj-white: #ffffff;
-  --pj-mist: #f5f8fc;      /* cool, calm band */
+  --pj-mist: #f8fafc;      /* brief: light background */      /* cool, calm band */
   --pj-cream: #fff8f2;     /* warm, giftable band */
-  --pj-blush: #fff1ea;     /* personalised-gift band */
+  --pj-blush: #fff7e8;     /* personalised-gift band */
   --pj-section-y: clamp(64px, 7.5vw, 104px);
   --pj-heading: "Manrope", "DM Sans", "Segoe UI", sans-serif;
 }
@@ -86,7 +86,7 @@ html body :is(
   padding: 8px 18px;
   border: 1.5px solid var(--pj-teal);
   border-radius: 999px;
-  background: rgb(14 116 144 / 6%);
+  background: rgb(245 158 11 / 10%);
   color: var(--pj-teal);
   font-family: var(--pj-heading);
   font-size: 12.5px;
@@ -97,9 +97,9 @@ html body :is(
 }
 /* badges on the dark navy bands */
 html body :is(.hcustom-eyebrow, .home-contact-cta__eyebrow) {
-  border-color: rgb(1 192 210 / 70%);
-  background: rgb(1 192 210 / 10%);
-  color: #7fe6f2;
+  border-color: rgb(245 158 11 / 75%);
+  background: rgb(245 158 11 / 12%);
+  color: #fcd34d;
 }
 
 /* ---------- 5. Body copy: comfortable reading width and tone ---------- */
@@ -116,7 +116,7 @@ html body :is(.home-services__card, .hpc-card, .home-reviews__card, .home-photo-
   border-radius: 20px;
 }
 html body :is(.home-services__card, .hpc-card):hover {
-  box-shadow: 0 18px 40px rgb(11 27 58 / 9%);
+  box-shadow: 0 18px 40px rgb(23 37 84 / 9%);
 }
 
 /* ---------- 7. Reviews without motion: a tidy grid instead of a cut-off strip ---------- */
@@ -176,14 +176,14 @@ html body .service-page-hero.pj-page-hero {
   padding: clamp(48px, 6vw, 80px) clamp(24px, 5vw, 64px);
   border-radius: 28px;
   background:
-    radial-gradient(circle at 92% 12%, rgb(255 107 74 / 16%), transparent 42%),
-    radial-gradient(circle at 8% 100%, rgb(1 192 210 / 14%), transparent 46%),
-    #fff7f1;
+    radial-gradient(circle at 92% 12%, rgb(245 158 11 / 18%), transparent 42%),
+    radial-gradient(circle at 8% 100%, rgb(23 37 84 / 8%), transparent 46%),
+    #fffaf0;
 }
 html body .pj-page-hero .lede { max-width: 640px; font-size: 18px; }
 
 /* "Make it personal" band */
-html body .gift-band { background: #fff5f3; }
+html body .gift-band { background: #fff8eb; }
 html body .name-form-header h2 {
   font: 800 clamp(30px, 3.3vw, 44px)/1.12 var(--pj-heading);
   letter-spacing: -0.03em;
@@ -211,10 +211,41 @@ html body .pj-empty-note {
   gap: 16px;
   max-width: 820px;
   padding: 24px 28px;
-  border: 1.5px dashed rgb(14 116 144 / 35%);
+  border: 1.5px dashed rgb(23 37 84 / 25%);
   border-radius: 20px;
-  background: #f4fbfc;
+  background: #f8fafc;
 }
 html body .pj-empty-note p { margin: 0; color: var(--pj-ink); font-weight: 600; }
 html body .pj-empty-note .button { margin: 0; }
 html body .pj-kids-page .product-grid { margin-top: 8px; }
+
+/* ---------- Navy + amber theme: readable text on amber buttons ---------- */
+html body :is(
+  .button.coral, .cart-primary-button, .checkout-primary, .contact-submit,
+  .home-hero__button--primary, .hcustom-button--primary, .home-photo-3d__button,
+  .home-contact-cta__button--primary, .bulk-order-hero__cta, .bo-submit-button,
+  .pmf-submit-button, .design-form__submit, .p3d-submit-button, .name-chips button.active,
+  .pj-navbar__cart-count
+),
+html body :is(
+  .button.coral, .cart-primary-button, .checkout-primary, .contact-submit,
+  .home-hero__button--primary, .hcustom-button--primary, .home-photo-3d__button,
+  .home-contact-cta__button--primary, .bulk-order-hero__cta, .bo-submit-button,
+  .pmf-submit-button, .design-form__submit, .p3d-submit-button
+):is(:hover, :focus-visible) {
+  color: #172554;
+}
+html body :is(.button.coral, .cart-primary-button, .checkout-primary, .contact-submit) svg { color: currentColor; }
+/* Body text colour from the brief */
+html body { color: #1e293b; }
+
+/* ProJenius Website buttons (navbar + footer): amber pill, navy text */
+html body :is(.pj-navbar__external-link, .pj-footer__website-button, .pj-footer a[href="https://projenius.in/"]) {
+  background: #f59e0b;
+  border-color: #f59e0b;
+  color: #172554;
+}
+html body :is(.pj-navbar__external-link, .pj-footer a[href="https://projenius.in/"]):is(:hover, :focus-visible) {
+  background: #fbbf24;
+  color: #172554;
+}

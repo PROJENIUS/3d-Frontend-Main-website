@@ -12,11 +12,11 @@
    ========================================= */
 
 .bo-form-section {
-  --bo-navy: #0b1b3a;
-  --bo-navy-deep: #0b1b3a;
-  --bo-teal: #00c8d0;
-  --bo-teal-dark: #008d9b;
-  --bo-coral: #ff654f;
+  --bo-navy: #172554;
+  --bo-navy-deep: #172554;
+  --bo-teal: #284aa8;
+  --bo-teal-dark: #1d377e;
+  --bo-coral: #ffbe4f;
   --bo-purple: #6657ed;
   --bo-muted: #536b91;
   --bo-border: #dce4f0;
@@ -352,7 +352,7 @@
 .bo-product-option.is-selected {
   border: 2px solid var(--bo-navy);
   padding: 7px;
-  background: #effafb;
+  background: #eff2fb;
   box-shadow: 0 0 0 2px rgb(0 200 208 / 5%);
 }
 
@@ -416,13 +416,13 @@
 }
 
 .bo-product-art--gift {
-  background: #ffebe5;
-  color: #fa634d;
+  background: #fff5e5;
+  color: #fabb4d;
 }
 
 .bo-product-art--box {
-  background: #dff8fa;
-  color: #008d9b;
+  background: #e1e7f8;
+  color: #1d377e;
 }
 
 .bo-keychain-ring {
@@ -507,7 +507,7 @@
 
 .bo-upload-zone:hover {
   border-color: var(--bo-teal-dark);
-  background-color: #effafb;
+  background-color: #eff2fb;
 }
 
 .bo-upload-zone:focus-visible {
@@ -557,7 +557,7 @@
 
 .bo-file-error {
   margin: 10px 0 0;
-  color: #bd2e25;
+  color: #bd8525;
   font-size: 13px;
   line-height: 1.5;
 }
@@ -611,8 +611,8 @@
 }
 
 .bo-remove-file:hover {
-  background: #ffe9e5;
-  color: #c0392b;
+  background: #fff5e5;
+  color: #c0892b;
 }
 
 /* =========================================
@@ -661,7 +661,7 @@
 }
 
 .bo-submit-button:hover:not(:disabled) {
-  background: #ff7864;
+  background: #ffc664;
   box-shadow: 0 9px 20px rgb(255 101 79 / 22%);
   transform: translateY(-2px);
 }
@@ -690,8 +690,8 @@
 }
 
 .bo-submit-status.is-error {
-  background: #fff0ee;
-  color: #b42318;
+  background: #fff9ee;
+  color: #b47b18;
 }
 
 /* =========================================
@@ -713,7 +713,7 @@
 
 .bo-sidebar-eyebrow {
   margin: 0 0 16px;
-  color: #35d5e4;
+  color: #466bd3;
   font-size: 12px;
   font-weight: 800;
   letter-spacing: 1.2px;
@@ -742,7 +742,7 @@
   margin-top: 16px;
   padding-top: 14px;
   border-top: 1px solid rgb(255 255 255 / 15%);
-  color: #e6f7fa;
+  color: #e7ecf9;
   font-size: 12px;
 }
 
@@ -792,7 +792,7 @@
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: #e3f8f8;
+  background: #e3e9f8;
   color: var(--bo-teal-dark);
 }
 
